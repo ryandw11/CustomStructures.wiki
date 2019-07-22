@@ -95,3 +95,20 @@ randomRotation: true
 ```
 If the structure is randomly rotated. (Picks between 0, 90, 180, and 270 degrees)  
 **Notice:** This feature currently does not work with LootTables and Mob Spawning (including MythicalMobs)!
+
+### Whitelist Spawn Blocks
+```yml
+whitelistSpawnBlocks:
+  - Grass_block
+  - Dirt
+  - Stone
+  - air
+```
+Whitelist blocks that the schematic can spawn on. Remove the list if you do not want any whitelist.
+
+### Loot Tables
+```yml
+LootTables:
+    lootTable: 5
+```
+`lootTable` is the name of the loot table file. `5` is the weight / how often it will be chosen out of all of the loot tables in the list.
