@@ -71,14 +71,14 @@ schematic: 'demo.schem'
 ```
 This tells the plugin what schematic to use! Schematics are to be put in the `customstructures/schematics` folder. As stated above, when the plugin is first loaded a test schematic is put inside of there. [To add your own schematics check out this page!](Creating-Schematics)  
 
-## Chance 
+# Chance 
 ```yml
 Chance:
   Number: 1
   OutOf: 100
 ```
 > Required: Yes
-#### Number
+## Number
 ```yml
 Number: 1
 ```
@@ -88,7 +88,7 @@ Number: 1
 > `Number: 1`  
   
 This is the top number of the spawn rate fraction.  
-#### OutOf
+## OutOf
 ```yml
 OutOf: 500
 ```
@@ -98,7 +98,7 @@ OutOf: 500
 > `OutOf: 500`  
   
 This is the bottom number of the spawn rate fraction. 
-## StructureLocation
+# StructureLocation
 ```yml
 StructureLocation:
   Worlds:
@@ -107,7 +107,7 @@ StructureLocation:
   Biome: 'all'
 ```
 > Required: Yes
-### Worlds
+## Worlds
 ```yml
 Worlds:
   - world
@@ -117,7 +117,7 @@ Worlds:
 > Default Value: All Worlds  
   
 Whitelist structures to spawn in certain worlds.
-### SpawnY
+## SpawnY
 ```yml
 SpawnY: top
 ```
@@ -125,24 +125,164 @@ SpawnY: top
 > Value: Several Possible Combinations  
   
 This controls the Y level the structure spawns at. There are several things that can go here:
-#### top
+### top
 `SpawnY: top`  
 This tells the plugin to spawn the structure at ground level.
-#### oceanfloor
+### oceanfloor
 `SpawnY: ocean_floor`
 This tells the plugin to spawn the structure at the floor of the ocean.  
-#### Number
+### Number
 `SpawnY: 10`  
 This tells the plugin to spawn the structure at the Y-Vale of 10.
-#### +num
+### +num
 `SpawnY: +10`  
 This tells the plugin to spawn the structure 10 blocks above the ground.  
-#### -num
+### -num
 `SpawnY: -10`  
 This tells the plugin to spawn the structure 10 blocks below the ground.  
-#### [num-num]
+### [num-num]
 `SpawnY: [20-30]`  
 This tells the plugin to spawn the structure at a Y-Value between 20 and 30.  
-#### +[num-num]
+### +[num-num]
 `SpawnY: +[3-5]`  
 This tells the plugin to spawn the structure between 3 to 5 blocks above the ground.
+### -[num-num]
+`SpawnY: -[3-5]`
+This tells the plugin to spawn the structure between 3 to 5 blocks below the ground.
+## Biome
+```yml
+Biome:
+  - DESERT
+```
+> Required: No  
+> Value: A list containing the biomes the structure can spawn in.  
+> Default Value: All Biomes  
+  
+Whitelist structures to spawn in certain biomes. [Valid biome names can be found here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html)
+# StructureProperties
+```yml
+StructureProperties:
+  PlaceAir: true
+  randomRotation: false
+  ignorePlants: true
+  spawnInWater: true
+  spawnInLavaLakes: true
+```
+## Place Air
+```yml
+PlaceAir: true
+```
+> Required: no  
+> Value: True or false   
+  
+If air should be placed around the structure when it spawns.
+
+## Random Rotation
+```yml
+randomRotation: false
+```
+> Required: no  
+> Value: True or false   
+  
+If the structure should be randomly rotated every time it spawns.
+
+## Ignore Plants
+```yml
+ignorePlants: true
+```
+> Required: no  
+> Value: True or false   
+  
+If the structure should ignore plants when finding a location to spawn.
+
+## Spawn In Water
+```yml
+spawnInWater: true
+```
+> Required: no  
+> Value: True or false   
+  
+If the structure can spawn inside of water.
+
+## Spawn In Lava Lakes
+```yml
+spawnInLavaLakes: true
+```
+> Required: no  
+> Value: True or false   
+  
+If the structure can spawn inside of lava.
+
+# Structure Limitations
+```yml
+StructureLimitations:
+  whitelistSpawnBlocks:
+    - Grass_block
+    - Dirt
+    - Stone
+    - air
+
+  BlockLevelLimit:
+    mode: flat
+    cornerOne:
+      x: 5
+      z: 5
+    cornerTwo:
+      x: -5
+      z: -5
+```
+> Required: no
+## Whitelist Spawn Blocks
+```yml
+whitelistSpawnBlocks:
+  - Grass_block
+  - Dirt
+  - Stone
+  - air
+```
+> Required: no  
+> Value: A valid block name     
+
+A list of blocks that the structure can spawn on. If this does not exist in the config than it is assumed the structure can spawn on all blocks.  
+[For a list of valid block names go here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)
+
+## Block Level Limit
+```yml
+  BlockLevelLimit:
+    mode: flat
+    cornerOne:
+      x: 5
+      z: 5
+    cornerTwo:
+      x: -5
+      z: -5
+```
+> Required: No  
+  
+This is a way to tell the plugin to only spawn a structure if 5 blocks around it are flat.  
+### Mode
+`mode: flat`  
+This tells the plugin that it needs to check and see if the area specified is flat.  
+### Corner One
+Defines a point relative to the center of a structure.
+### Corner Two
+Defines the second point relative to the center of a structure.  
+  
+The plugin will use both Corner One and Corner Two as a way to know what area to check. With the example above a 10x10 area is check around the structure.  
+
+# Loot Tables
+```yml
+LootTables:
+  lootTable: 5
+```
+> Required: No  
+  
+This is a way to describe loot tables for the plugin.  
+The value `lootTable` is the name of the loot table. The name must match a valid loot table. Loot tables are located at `customstructures/lootTables`.   
+The `5` is the weight of the loot table, it determines how often the loot table will be rolled.  
+To add another loot table to the list you just add it below the first one.
+```yml
+LootTables:
+  lootTable: 5
+  lootTable2: 3
+```
