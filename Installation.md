@@ -18,7 +18,7 @@ Structures:
 That list contains the name of all of the structures to spawn. If a structure's file name is not put in that list, then the structure won't spawn. A structure with the file name `demo.yml` will put put into the structures list as `demo` like shown above.
 
 ## Editing and Creating Structure Files
-[Click here to see how structure files are formatted.](Structure-Format)
+[Click here to see how structure files are formatted.](Structure-Formatting)
 
 ## Creating and Including Schematics
 [Click here to see how schematics are used with this pluign.](Schematic-Creation)
