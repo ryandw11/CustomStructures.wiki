@@ -1,5 +1,10 @@
-### Temporary Notice::
-This wiki has been updated for future version 1.5.  
+# Creating a new structure.
+To create a new structure from in-game all you need to do is run the following command:
+```
+/cstructure create {name} {schematic}
+```
+[See this page for how to create a schematic.](Creating-Schematics)
+
 # Getting Started
 As of version 1.5 all structure have their own file. When the plugin is first loaded a demo schematic and structure file is added to the plugin folder.  
 The demo schematic can be found at `~/customstructures/schematics/demo.schem`^  
