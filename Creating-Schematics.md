@@ -1,8 +1,15 @@
-There are two ways to create schematics in custom structures 1.5. The first and best method is to use the tools custom structures provides you.
-
 # Creating Schematics In-Game
 Creating a schematic is simple and easy.
 1. Do `//wand` to get the world edit wands.
 2. Then select the build you want to save to a schematic.
 3. Run the `/cstructure createschem {name}` command.
 Then you are done! The schematic was created and automatically put inside the `customstructures/scheamtics` folder!
+
+**Note: {name} does not include the `.schem` file extension.**
+
+# Using Schematics in Structures
+To create a new structure that uses your new schematic just simply do:
+```
+/cstructure create {structure_name} {schematic_name}
+```
+**Note: `{schematic_name}` does not include the `.schem`**
