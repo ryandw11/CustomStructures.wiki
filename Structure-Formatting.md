@@ -39,6 +39,7 @@ StructureLimitations:
     - Stone
     - air
 
+  # This could cause issue with lag depending on how large the search area is.
   BlockLevelLimit:
     mode: flat
     cornerOne:
@@ -47,6 +48,11 @@ StructureLimitations:
     cornerTwo:
       x: -5
       z: -5
+
+  # This could cause issues with lag depending on how many blocks you have
+  # to replace.
+  replacement_blocks:
+    'STONE': 'AIR'
 
 #List of lootTables for this Schematic, name and weight
 #Weight determines how often it will be chosen out of all the entries in the list.
@@ -274,6 +280,15 @@ Defines a point relative to the center of a structure.
 Defines the second point relative to the center of a structure.  
   
 The plugin will use both Corner One and Corner Two as a way to know what area to check. With the example above a 10x10 area is check around the structure.  
+## replacement_blocks
+```yml
+replacement_blocks:
+    'STONE': 'AIR'
+```
+> Required: No  
+  
+This is a simple list that allows you to replace one block type with another block type.   
+[See the list of materials you can use here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)  
 
 # Loot Tables
 ```yml
