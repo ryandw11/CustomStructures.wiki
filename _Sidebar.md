@@ -6,5 +6,5 @@ Custom Structure WIKI
 * [Structure Formatting](Structure-Formatting)
   * [Spawn Mobs In Structures](Mob-Spawning)
   * [Creating / Editing Loot Tables](Loot-Tables)
-    *[Custom Items](Custom-Items)
+    * [Custom Items](Custom-Items)
 * [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)
