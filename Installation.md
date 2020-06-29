@@ -21,4 +21,4 @@ That list contains the name of all of the structures to spawn. If a structure's 
 [Click here to see how structure files are formatted.](Structure-Formatting)
 
 ## Creating and Including Schematics
-[Click here to see how schematics are used with this pluign.](Schematic-Creation)
+[Click here to see how schematics are used with this pluign.](Creating-Schematics)
