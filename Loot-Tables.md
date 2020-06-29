@@ -80,3 +80,6 @@ Enchantments:
       DAMAGE_ALL: 1
 ```
 This is what enchantments the item will have.
+
+# Adding Custom Items
+[See this page here!](Custom-Items)
