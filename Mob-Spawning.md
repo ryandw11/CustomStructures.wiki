@@ -1,3 +1,5 @@
+**1.16 Notice:** Due to a bug in world edit, sign data is not saved, thus mobs will not be spawned.  
+
 Mobs can be spawned using signs in schematics. There are two types of signs.  
 `[mythicmob]` - Spawns a Mythical Mob  
 `[mob]` - Spawns a vanilla mob.  
