@@ -43,11 +43,11 @@ StructureLimitations:
   BlockLevelLimit:
     mode: flat
     cornerOne:
-      x: 5
-      z: 5
-    cornerTwo:
       x: -5
       z: -5
+    cornerTwo:
+      x: 5
+      z: 5
 
   # This could cause issues with lag depending on how many blocks you have
   # to replace.
@@ -236,11 +236,11 @@ StructureLimitations:
   BlockLevelLimit:
     mode: flat
     cornerOne:
-      x: 5
-      z: 5
-    cornerTwo:
       x: -5
       z: -5
+    cornerTwo:
+      x: 5
+      z: 5
 ```
 > Required: no
 ## Whitelist Spawn Blocks
@@ -262,11 +262,11 @@ A list of blocks that the structure can spawn on. If this does not exist in the 
   BlockLevelLimit:
     mode: flat
     cornerOne:
-      x: 5
-      z: 5
-    cornerTwo:
       x: -5
       z: -5
+    cornerTwo:
+      x: 5
+      z: 5
 ```
 > Required: No  
   
@@ -274,6 +274,7 @@ This is a way to tell the plugin to only spawn a structure if 5 blocks around it
 ### Mode
 `mode: flat`  
 This tells the plugin that it needs to check and see if the area specified is flat.  
+To disable the feature put `mode: none`
 ### Corner One
 Defines a point relative to the center of a structure.
 ### Corner Two
