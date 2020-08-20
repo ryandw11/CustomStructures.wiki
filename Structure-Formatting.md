@@ -23,7 +23,7 @@ StructureLocation:
   Worlds:
     - world
   SpawnY: top
-  Biome: 'all'
+  Biome: []
 
 StructureProperties:
   PlaceAir: true
@@ -115,7 +115,7 @@ StructureLocation:
   Worlds:
     - world
   SpawnY: top
-  Biome: 'all'
+  Biome: []
 ```
 > Required: Yes
 ## Worlds
