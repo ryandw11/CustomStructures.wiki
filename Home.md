@@ -1,4 +1,14 @@
 Welcome to the Custom Structures wiki!  
+## Navigation
+* [Main Page](https://github.com/ryandw11/CustomStructures/wiki)
+* [Installation](Installation)
+* [Converting from 1.4 to 1.5](https://github.com/ryandw11/CustomStructures/wiki/Updating-from-1.4-to-1.5)
+* [Creating Schematics](Creating-Schematics)
+* [Structure Formatting](Structure-Formatting)
+  * [Spawn Mobs In Structures](Mob-Spawning)
+  * [Creating / Editing Loot Tables](Loot-Tables)
+    * [Custom Items](Custom-Items)
+* [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)  
   
-Look at the side bar to the right to navigate around the wiki.  
+## Issues
 If you have an issue with the plugin please report it [here](https://github.com/ryandw11/CustomStructures/issues).
