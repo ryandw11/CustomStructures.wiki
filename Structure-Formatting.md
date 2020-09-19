@@ -32,6 +32,13 @@ StructureProperties:
   spawnInWater: true
   spawnInLavaLakes: true
 
+SubSchematics:
+  Enabled: false
+  Schematics:
+    demo2:
+      file: 'demo2.schem'
+      PlaceAir: false
+
 StructureLimitations:
   whitelistSpawnBlocks:
     - GRASS_BLOCK
@@ -53,6 +60,9 @@ StructureLimitations:
   # to replace.
   replacement_blocks:
     'STONE': 'AIR'
+
+  # Delay the replacement of blocks by x seconds.
+  replacement_blocks_delay: 0
 
 #List of lootTables for this Schematic, name and weight
 #Weight determines how often it will be chosen out of all the entries in the list.
@@ -224,6 +234,42 @@ spawnInLavaLakes: true
   
 If the structure can spawn inside of lava.
 
+# SubSchematics
+```yml
+SubSchematics:
+  Enabled: false
+  Schematics:
+    schem0:
+      file: 'schem0.schem'
+      PlaceAir: false
+    schem1:
+      file: 'schem1.schem'
+      PlaceAir: false
+```
+Configures what secondary schematics can be spawned by a structure.
+> Required: no
+## Enabled
+`Enabled: false`  
+> Required: no  
+> Value: boolean (true or false)  
+  
+Choose if you want to enable this feature or not on a structure. (Omitting SubSchematics from the file will achieve the same thing).
+
+## Schematics
+```yml
+  Schematics:
+    schem0:
+      file: 'schem0.schem'
+      PlaceAir: false
+    schem1:
+      file: 'schem1.schem'
+      PlaceAir: false
+```
+> Required: yes  
+  
+This holds the possible sub-schematics a structure could spawn. The names `schem0` and `schem1` does not matter.  
+The `file` must be a valid schematic file found in the normal `schematics` folder.  
+[See this page for information for how to include sub-schematics in your structure](sub-schematics)
 # Structure Limitations
 ```yml
 StructureLimitations:
@@ -241,6 +287,14 @@ StructureLimitations:
     cornerTwo:
       x: 5
       z: 5
+
+  # This could cause issues with lag depending on how many blocks you have
+  # to replace.
+  replacement_blocks:
+    'STONE': 'AIR'
+
+  # Delay the replacement of blocks by x seconds.
+  replacement_blocks_delay: 0
 ```
 > Required: no
 ## Whitelist Spawn Blocks
@@ -290,6 +344,16 @@ replacement_blocks:
   
 This is a simple list that allows you to replace one block type with another block type.   
 [See the list of materials you can use here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)  
+
+## Replacement Blocks Delay
+```yml
+replacement_blocks_delay: 0
+```
+> Required: No  
+> Value: decimal number (in seconds)  
+> Example Value: 1.25  
+  
+This allows you to delay the replacement of signs and blocks when a structure is spawned. This is useful if you are using an async worldedit plugin where structures take a second or two to spawn. The delay is in seconds.  (Decimal Values are permitted)
 
 # Loot Tables
 ```yml
