@@ -8,7 +8,6 @@ First open the CustomStructures folder. Inside it is a lootTables folder, open i
 #LootTable Example
 #You can create as many files as you want, each file represents a loot table
 
-#Must be ENTITY for loot on entity drops or CHEST for loot on treasure chest
 Type: 'CHEST'
 #Determines how many Items will be chosen from the Items list bellow
 Rolls:  3
@@ -43,7 +42,8 @@ Items:
 ```yml
 Type: 'CHEST'
 ```
-This is the type of loot table it is. It can be a `CHEST` or `ENTITY`.
+This is the type of container that the loot table should spawn in.  
+Valid types are: `CHEST, FURNACE, HOPPER, BREWING_STAND, TRAPPED_CHEST, BARREL`
 
 ## Rolls
 ```yml
