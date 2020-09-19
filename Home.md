@@ -8,6 +8,7 @@ Welcome to the Custom Structures wiki!
   * [Spawn Mobs In Structures](Mob-Spawning)
   * [Creating / Editing Loot Tables](Loot-Tables)
     * [Custom Items](Custom-Items)
+  * [Sub Schematics](sub-schematics)
 * [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)  
   
 ## Issues
