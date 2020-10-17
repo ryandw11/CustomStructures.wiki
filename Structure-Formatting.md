@@ -423,3 +423,8 @@ LootTables:
   lootTable: 5
   lootTable2: 3
 ```
+
+# Advanced Formatting
+This is not a section of the structure configuration, instead it is a collection of advanced features that can be found in the config.  
+  
+[Please view this page for more information](advanced-formatting)
