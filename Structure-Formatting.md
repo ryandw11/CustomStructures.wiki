@@ -64,6 +64,17 @@ StructureLimitations:
   # Delay the replacement of blocks by x seconds.
   replacement_blocks_delay: 0
 
+Masks:
+  enabled: false
+  union_type: 'AND'
+
+  BlockTypeMask:
+    - WHITE_WOOL
+
+  NegatedBlockMask:
+    - WHITE_WOOL
+
+
 #List of lootTables for this Schematic, name and weight
 #Weight determines how often it will be chosen out of all the entries in the list.
 LootTables:
@@ -354,6 +365,47 @@ replacement_blocks_delay: 0
 > Example Value: 1.25  
   
 This allows you to delay the replacement of signs and blocks when a structure is spawned. This is useful if you are using an async worldedit plugin where structures take a second or two to spawn. The delay is in seconds.  (Decimal Values are permitted)
+
+# Masks
+```yml
+Masks:
+  enabled: false
+  union_type: 'AND'
+
+  BlockTypeMask:
+    - WHITE_WOOL
+
+  NegatedBlockMask:
+    - WHITE_WOOL
+```
+> Required: No  
+  
+Masks is a feature that allows you to use world edit makes in your structure.  
+**This is considered an advanced feature**
+  
+`enabled: false`: If Masks are enabled.   
+`union_type: 'AND'`: This informs the plugin how it should handle multiple masks. Options: `AND, OR`. If union type is set to `AND` than that means that *all* masks must be true, if union type is `OR` than only one of the masks needs to be true.  
+  
+Mask Types: 
+## Block Type Mask
+```yml
+BlockTypeMask:
+  - WHITE_WOOL
+```
+> Required: No  
+  
+The BlockTypeMask informs the plugin what blocks can be placed. So in the example above only `WHITE_WOOL` will be placed. You can add more blocks to the list. [Here is a list of valid block types](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html)  
+
+## Negated Block Mask
+```yml
+NegatedBlockMask:
+    - WHITE_WOOL
+```
+> Required: No
+   
+The NegatedBlockMask functions opposite of the BlockTypeMask. Instead of only placing `WHITE_WOOL` the plugin will place every block but `WHITE_WOOL`. This mask essentially functions as a structure void block and works faster than the `replacement_blocks` function.
+
+
 
 # Loot Tables
 ```yml
