@@ -5,6 +5,17 @@ To create a new structure from in-game all you need to do is run the following c
 ```
 [See this page for how to create a schematic.](Creating-Schematics)
 
+# Table of Contents
+- [Getting Started](#getting-started)
+- [Structure File Guide](#structure-file-guide)
+- [Structure Location](#structurelocation)
+- [Structure Properties](#structureproperties)
+- [Sub Schematics](#subschematics)
+- [Structure Limitations](#structure-limitations)
+- [Masks](#masks)
+- [Loot Tables](#loot-tables)
+- [Advanced Formatting](#advanced-formatting)
+
 # Getting Started
 As of version 1.5 all structure have their own file. When the plugin is first loaded a demo schematic and structure file is added to the plugin folder.  
 The demo schematic can be found at `~/customstructures/schematics/demo.schem`^  
