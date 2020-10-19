@@ -35,6 +35,10 @@ StructureLocation:
     - world
   SpawnY: top
   Biome: []
+  # Set a custom spawn distance for the structures.
+  spawn_distance:
+    x: 10
+    z: 10
 
 StructureProperties:
   PlaceAir: true
@@ -73,7 +77,7 @@ StructureLimitations:
     'STONE': 'AIR'
 
   # Delay the replacement of blocks by x seconds.
-  replacement_blocks_delay: 0
+  replacement_blocks_delay: 0  
 
 Masks:
   enabled: false
@@ -148,6 +152,10 @@ StructureLocation:
     - world
   SpawnY: top
   Biome: []
+  # Set a custom spawn distance for the structures.
+  spawn_distance:
+    x: 10
+    z: 10
 ```
 > Required: Yes
 ## Worlds
@@ -202,6 +210,20 @@ Biome:
 > Default Value: All Biomes  
   
 Whitelist structures to spawn in certain biomes. [Valid biome names can be found here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html)
+
+## Spawn Distance
+```yml
+  spawn_distance:
+    x: 300
+    z: 300
+```
+> Required: No  
+> Value: An x and z distance from the spawn.  
+> Default Value: 0  
+  
+The spawn distance denotes how close a structure can spawn to the spawn of the world (0,0). So in the example above the distance between the structure x and (0, 0) must be 300. Same thing with the z. Here are some examples:
+> Can Spawn: (330, 500); (400, 301); (1000, 400)  
+> Can't Spawn: (10, 10); (10, 400); (500, 40); (300, 300)   
 # StructureProperties
 ```yml
 StructureProperties:
