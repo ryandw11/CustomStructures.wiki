@@ -1,10 +1,11 @@
 # Using Maven/Gradle
+[Maven Version](https://www.ryandw11.com/api/repo-badge/maven-releases/com.ryandw11/CustomStructures)
 ## Maven
 ```xml
 <repositories>
     <repository>
         <id>Ryandw11 Repo</id>
-        <url>https://repo.ryandw11.com/repository/Spigot-Plugins/</url>
+        <url>https://repo.ryandw11.com/repository/maven-releases/</url>
     </repository>
 </repositories>
 ```
@@ -12,19 +13,19 @@
 <dependency>
   <groupId>com.ryandw11</groupId>
   <artifactId>CustomStructures</artifactId>
-  <version>1.5.2</version>
+  <version>1.5.4</version>
 </dependency>
 ```
 
 ## Gradle
 ```gradle
 repositories {
-    maven { url 'https://repo.ryandw11.com/repository/Spigot-Plugins/' }
+    maven { url 'https://repo.ryandw11.com/repository/maven-releases/' }
 }
 ```
 ```gradle
 dependencies {
-    implementation 'com.ryandw11:CustomStructures:1.5.2'
+    implementation 'com.ryandw11:CustomStructures:1.5.4'
 }
 ```
 
