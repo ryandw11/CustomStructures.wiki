@@ -1,5 +1,5 @@
 # Using Maven/Gradle
-[Maven Version](https://www.ryandw11.com/api/repo-badge/maven-releases/com.ryandw11/CustomStructures)
+![Maven Version](https://www.ryandw11.com/api/repo-badge/maven-releases/com.ryandw11/CustomStructures)
 ## Maven
 ```xml
 <repositories>
