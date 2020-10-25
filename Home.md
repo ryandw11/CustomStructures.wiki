@@ -11,5 +11,7 @@ Welcome to the Custom Structures wiki!
   * [Sub Schematics](sub-schematics)
 * [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)  
   
+## Support
+Need additional help? [Check out the support discord](https://discord.gg/xzy4mZZ)
 ## Issues
 If you have an issue with the plugin please report it [here](https://github.com/ryandw11/CustomStructures/issues).
