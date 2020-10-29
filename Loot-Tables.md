@@ -23,9 +23,9 @@ Items:
     Weight: 10
     #List of Enchantments, one item can have multiple enchantments
     Enchantments:
-      #Enchantment name and level (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)
-      LOOT_BONUS_MOBS: 1
-      DAMAGE_ALL: 1
+      #Enchantment name and level
+      LOOTING: 1
+      SHARPNESS: 1
   item1:
     Name: '&2Test2'
     Type: 'IRON_HELMET'
@@ -65,8 +65,8 @@ This determines how many Items will be chosen from the Items List.
     #List of Enchantments, one item can have multiple enchantments
     Enchantments:
       #Enchantment name and level (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)
-      LOOT_BONUS_MOBS: 1
-      DAMAGE_ALL: 1
+      LOOTING: 1
+      SHARPNESS: 1
 ```
 `item0:` - This is just any name for the item. (There can only be one with this name)  
 `Name: '&1Test'` - This is the name of the item.  
@@ -75,11 +75,11 @@ This determines how many Items will be chosen from the Items List.
 `Weight: 10` - Determines how often the item will be chosen out of all the items in the loottable. (Higher numbers mean higher chance)  
 ```yml
 Enchantments:
-      #Enchantment name and level (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)
-      LOOT_BONUS_MOBS: 1
-      DAMAGE_ALL: 1
+      #Enchantment name and level
+      LOOTING: 1
+      SHARPNESS: 1
 ```
-This is what enchantments the item will have.
+This is what enchantments the item will have. Minecraft enchantment names are use here after version 1.5.4.1.
 
 # Adding Custom Items
 [See this page here!](Custom-Items)
