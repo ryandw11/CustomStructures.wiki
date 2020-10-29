@@ -286,9 +286,11 @@ SubSchematics:
     schem0:
       file: 'schem0.schem'
       PlaceAir: false
+      UseRotation: false
     schem1:
       file: 'schem1.schem'
       PlaceAir: false
+      UseRotation: false
 ```
 Configures what secondary schematics can be spawned by a structure.
 > Required: no
@@ -305,14 +307,17 @@ Choose if you want to enable this feature or not on a structure. (Omitting SubSc
     schem0:
       file: 'schem0.schem'
       PlaceAir: false
+      UseRotation: false
     schem1:
       file: 'schem1.schem'
       PlaceAir: false
+      UseRotation: false
 ```
 > Required: yes  
   
 This holds the possible sub-schematics a structure could spawn. The names `schem0` and `schem1` does not matter.  
 The `file` must be a valid schematic file found in the normal `schematics` folder.  
+If `UseRotation` is set to true, then the rotation of the sub schematic will be the same as the sign that spawns it in.  
 [See this page for information for how to include sub-schematics in your structure](sub-schematics)
 # Structure Limitations
 ```yml
