@@ -6,6 +6,17 @@ Each sign has two lines. The first line is the type of sign. The second is the m
 [mob]
 zombie
 ```
+Mythical Mobs are very similar:
+```
+[mythicmob]
+{Mob Name}
+```
+You can also specify the level of the Mythical Mob:
+```
+[mythicmob]
+{Mob Name}
+{Mob Level}
+```
 
 ## Example Usage  
 ![](https://user-images.githubusercontent.com/8244729/61462431-ed0e1600-a972-11e9-8b61-aaf2a43ff626.jpg)
