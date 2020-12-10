@@ -175,7 +175,8 @@ SpawnY: top
 > Required: Yes  
 > Value: Several Possible Combinations  
   
-This controls the Y level the structure spawns at. There are several things that can go here:
+This controls the Y level the structure spawns at. There are several things that can go here:  
+**Important Note:** There must be quotation ticks around the number. `SpawnY: +5` will not work while `SpawnY: '+5'` will.
 ### top
 `SpawnY: top`  
 This tells the plugin to spawn the structure at ground level.
@@ -186,19 +187,19 @@ This tells the plugin to spawn the structure at the floor of the ocean.
 `SpawnY: 10`  
 This tells the plugin to spawn the structure at the Y-Vale of 10.
 ### +num
-`SpawnY: +10`  
+`SpawnY: '+10'`  
 This tells the plugin to spawn the structure 10 blocks above the ground.  
 ### -num
-`SpawnY: -10`  
+`SpawnY: '-10'`  
 This tells the plugin to spawn the structure 10 blocks below the ground.  
 ### [num-num]
-`SpawnY: [20-30]`  
+`SpawnY: '[20-30]'`  
 This tells the plugin to spawn the structure at a Y-Value between 20 and 30.  
 ### +[num-num]
-`SpawnY: +[3-5]`  
+`SpawnY: '+[3-5]'`  
 This tells the plugin to spawn the structure between 3 to 5 blocks above the ground.
 ### -[num-num]
-`SpawnY: -[3-5]`
+`SpawnY: '-[3-5]'`
 This tells the plugin to spawn the structure between 3 to 5 blocks below the ground.
 ## Biome
 ```yml
