@@ -43,7 +43,12 @@ Items:
 Type: 'CHEST'
 ```
 This is the type of container that the loot table should spawn in.  
-Valid types are: `CHEST, FURNACE, HOPPER, BREWING_STAND, TRAPPED_CHEST, BARREL`
+Valid types are: `CHEST, FURNACE, HOPPER, BREWING_STAND, TRAPPED_CHEST, BARREL`  
+  
+You can add multiple types to a single loot table. Example:
+```yml
+Type: 'CHEST,BARREL`
+```
 
 ## Rolls
 ```yml
