@@ -13,7 +13,7 @@
 <dependency>
   <groupId>com.ryandw11</groupId>
   <artifactId>CustomStructures</artifactId>
-  <version>1.5.4</version>
+  <version>1.5.5</version>
 </dependency>
 ```
 
@@ -25,7 +25,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    implementation 'com.ryandw11:CustomStructures:1.5.4'
+    implementation 'com.ryandw11:CustomStructures:1.5.5'
 }
 ```
 
