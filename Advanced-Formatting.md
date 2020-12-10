@@ -29,3 +29,13 @@ signs :: List[]
 ```
 `ver` is the version of the cschem layout. The current version can be retrieved from `CustomStructures.COMPILED_STRUCT_VER`  
 Both `containers` and `signs` are of the type [`BlockTag`]().
+
+# Generating Structures in a Pre-Generated World
+**Warning: This is very dangerous and could cause damage to your world! Make a backup before attempting to enable this! Enable at your own risk.**  
+  
+In order to generate structures in a pre-generated world you must disable the new chunk limitation. Add the following to your config to do so:
+```yaml
+new_chunks: false
+```
+
+**Caution: Setting `new_chunks` to false means the structures can spawn in chunks whenever they load. This can result in structures spawning on player bases or other structures. Only use a chunk loading plugin to generate the structures. Turn `new_chunks` back on after the chunk loading plugin is complete. Only run this on a fresh world.**
