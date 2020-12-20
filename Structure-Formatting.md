@@ -521,7 +521,9 @@ LootTables:
   CHEST:
     lootTable: 6  
 ```
-In the example above the `lootTable` loot table can spawn in chests and barrels. Each container has its own weight system so loot tables that spawn in a barrel will not interfere with the probability of those that spawn in a chest.
+In the example above the `lootTable` loot table can spawn in chests and barrels. Each container has its own weight system so loot tables that spawn in a barrel will not interfere with the probability of those that spawn in a chest.  
+  
+Valid types are: `CHEST, FURNACE, HOPPER, BREWING_STAND, TRAPPED_CHEST, BARREL` 
 # Advanced Formatting
 This is not a section of the structure configuration, instead it is a collection of advanced features that can be found in the config.  
   
