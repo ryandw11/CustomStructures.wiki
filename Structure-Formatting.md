@@ -34,6 +34,7 @@ StructureLocation:
   Worlds:
     - world
   SpawnY: top
+  CalculateSpawnFirst: true
   Biome: []
   # Set a custom spawn distance for the structures.
   spawn_distance:
@@ -53,6 +54,7 @@ SubSchematics:
     demo2:
       file: 'demo2.schem'
       PlaceAir: false
+      UseRotation: false
 
 StructureLimitations:
   whitelistSpawnBlocks:
@@ -63,6 +65,7 @@ StructureLimitations:
 
   # This could cause issue with lag depending on how large the search area is.
   BlockLevelLimit:
+    # Can be flat or flat_error.
     mode: flat
     cornerOne:
       x: -5
@@ -77,7 +80,7 @@ StructureLimitations:
     'STONE': 'AIR'
 
   # Delay the replacement of blocks by x seconds.
-  replacement_blocks_delay: 0  
+  replacement_blocks_delay: 0
 
 Masks:
   enabled: false
@@ -93,7 +96,10 @@ Masks:
 #List of lootTables for this Schematic, name and weight
 #Weight determines how often it will be chosen out of all the entries in the list.
 LootTables:
-  lootTable: 5
+  CHEST:
+    lootTable: 5
+  BARREL:
+    lootTable: 5
 ```
 
 ## Important Features
@@ -151,6 +157,7 @@ StructureLocation:
   Worlds:
     - world
   SpawnY: top
+  CalculateSpawnFirst: true
   Biome: []
   # Set a custom spawn distance for the structures.
   spawn_distance:
@@ -201,6 +208,19 @@ This tells the plugin to spawn the structure between 3 to 5 blocks above the gro
 ### -[num-num]
 `SpawnY: '-[3-5]'`
 This tells the plugin to spawn the structure between 3 to 5 blocks below the ground.
+
+## Calculate Spawn First
+```yml
+CalculateSpawnFirst: true
+```
+> Required: No  
+> Value: A boolean value (true or false)  
+> Default Value: true  
+  
+This allows you to pick whether the SpawnY for the structure is picked first or last in the structure picking process. Setting this value to `false` will allows properties such as `spawnInWater`, `spawnInLaveLakes`, and `whitelistSpawnBlock` to be done first.  
+  
+So if `SpawnY` is 60, and this value is false, then the structure would not spawn over water since it checks to see if the spawn block is water before moving the structure up to y = 60.
+
 ## Biome
 ```yml
 Biome:
@@ -385,6 +405,34 @@ Defines a point relative to the center of a structure.
 Defines the second point relative to the center of a structure.  
   
 The plugin will use both Corner One and Corner Two as a way to know what area to check. With the example above a 10x10 area is check around the structure.  
+
+### Valid Modes
+#### Flat
+```yml
+BlockLevelLimit:
+    # Can be flat or flat_error.
+    mode: flat
+    cornerOne:
+      x: -5
+      z: -5
+    cornerTwo:
+      x: 5
+      z: 5
+```
+Flat means that the ground below the structure must not be air and the blocks above the structure must be plants or air. There is no margin for error.
+#### Flat Error
+```yml
+BlockLevelLimit:
+    mode: flat_error
+    error: 0.40
+    cornerOne:
+      x: -5
+      z: -5
+    cornerTwo:
+      x: 5
+      z: 5
+```
+Flat error is the exact same as flat except that there is margin of error. `error: 0.40` defines a 40% margin of error for the structure to spawn. The way this works is that it counts every block that it checks, if the block is not valid according to the flat conditions, it adds one to the error counter. It then calculates `error/totalErrors` and compares it to the `error: 0.40` value. If `error/totalErrors` is greater than `0.40` than the plugin will not spawn the structure.  
 ## replacement_blocks
 ```yml
 replacement_blocks:
@@ -449,20 +497,31 @@ The NegatedBlockMask functions opposite of the BlockTypeMask. Instead of only pl
 # Loot Tables
 ```yml
 LootTables:
-  lootTable: 5
+  BARREL:
+    lootTable: 5
 ```
 > Required: No  
   
 This is a way to describe loot tables for the plugin.  
-The value `lootTable` is the name of the loot table. The name must match a valid loot table. Loot tables are located at `customstructures/lootTables`.   
+The `BARREL` is the type of container that the loot table is used for. The value `lootTable` is the name of the loot table. The name must match a valid loot table. Loot tables are located at `customstructures/lootTables`.   
 The `5` is the weight of the loot table, it determines how often the loot table will be rolled.  
 To add another loot table to the list you just add it below the first one.
 ```yml
 LootTables:
-  lootTable: 5
-  lootTable2: 3
+  BARREL:
+    lootTable: 5
+    lootTable2: 3    
 ```
-
+Loot tables can have more than one container:
+```yml
+LootTables:
+  BARREL:
+    lootTable: 5
+    lootTable2: 3  
+  CHEST:
+    lootTable: 6  
+```
+In the example above the `lootTable` loot table can spawn in chests and barrels. Each container has its own weight system so loot tables that spawn in a barrel will not interfere with the probability of those that spawn in a chest.
 # Advanced Formatting
 This is not a section of the structure configuration, instead it is a collection of advanced features that can be found in the config.  
   
