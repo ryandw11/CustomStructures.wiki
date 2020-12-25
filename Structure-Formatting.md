@@ -182,11 +182,14 @@ SpawnY: top
 > Required: Yes  
 > Value: Several Possible Combinations  
   
-This controls the Y level the structure spawns at. There are several things that can go here:  
+This controls the Y level the structure spawns at.   
+The structure will spawn at its (0, 0, 0) point which is determined by the place where you do `/cstruct createscheme`.  
+
+There are several things that can go here:  
 **Important Note:** There must be quotation ticks around the number. `SpawnY: +5` will not work while `SpawnY: '+5'` will.
 ### top
 `SpawnY: top`  
-This tells the plugin to spawn the structure at ground level.
+This tells the plugin to spawn the structure at ground level. It will spawn *in* the ground. So if the surface is a grass block at a y of 30, than the structure will spawn at y = 30 replacing that block.
 ### oceanfloor
 `SpawnY: ocean_floor`
 This tells the plugin to spawn the structure at the floor of the ocean.  
