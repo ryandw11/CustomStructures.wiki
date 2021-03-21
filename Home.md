@@ -2,6 +2,7 @@ Welcome to the Custom Structures wiki!
 ## Navigation
 * [Main Page](https://github.com/ryandw11/CustomStructures/wiki)
 * [Installation](Installation)
+* [Commands & Permissions](Commands)
 * [Updating The Plugin](https://github.com/ryandw11/CustomStructures/wiki/Updating-The-Plugin)
 * [Creating Schematics](Creating-Schematics)
 * [Structure Formatting](Structure-Formatting)
