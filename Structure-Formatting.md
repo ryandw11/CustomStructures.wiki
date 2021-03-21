@@ -36,6 +36,7 @@ StructureLocation:
   SpawnY: top
   CalculateSpawnFirst: true
   Biome: []
+  DistanceFromOthers: 200
   # Set a custom spawn distance for the structures.
   spawn_distance:
     x: 10
@@ -159,6 +160,7 @@ StructureLocation:
   SpawnY: top
   CalculateSpawnFirst: true
   Biome: []
+  DistanceFromOthers: 200
   # Set a custom spawn distance for the structures.
   spawn_distance:
     x: 10
@@ -234,6 +236,17 @@ Biome:
 > Default Value: All Biomes  
   
 Whitelist structures to spawn in certain biomes. [Valid biome names can be found here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/block/Biome.html)
+
+## Distance From Others
+```yml
+DistanceFromOthers: 200
+```
+> Required: No  
+> Value: An integer with the distance in blocks.  
+> Default Value: 200  
+  
+The Distance From Others value determines how far away a structure can spawn from other structures. By default, a structure
+must spawn 200 blocks away from another structure.
 
 ## Spawn Distance
 ```yml
