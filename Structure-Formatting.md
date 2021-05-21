@@ -48,6 +48,7 @@ StructureProperties:
   ignorePlants: true
   spawnInWater: true
   spawnInLavaLakes: true
+  spawnInVoid: false
 
 SubSchematics:
   Enabled: false
@@ -269,6 +270,7 @@ StructureProperties:
   ignorePlants: true
   spawnInWater: true
   spawnInLavaLakes: true
+  spawnInVoid: false
 ```
 ## Place Air
 ```yml
@@ -314,6 +316,26 @@ spawnInLavaLakes: true
 > Value: True or false   
   
 If the structure can spawn inside of lava.
+
+## Spawn In Void
+```yml
+spawnInVoid: false
+```
+> Required: no  
+> Value: True or false   
+  
+If the structure can spawn in the void. The `spawnInVoid` option must be set to true in the `config.yml`
+file for this option to do anything. The `SpawnY` value must also be an absolute value. An absolute value
+is a value that is not based off of the ground level. Here is a list of valid and invalid values when this option is set to true:  
+  
+Valid Spawn Y Values:
+> `SpawnY: 45`  
+> `SpawnY: [20-30]`  
+  
+Invalid Spawn Y Values:  
+> `SpawnY: top`  
+> `SpawnY: '+5'`  
+> `SpawnY: +[45-50]`  
 
 # SubSchematics
 ```yml
