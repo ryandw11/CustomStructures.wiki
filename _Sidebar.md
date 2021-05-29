@@ -10,3 +10,4 @@ Custom Structure WIKI
     * [Custom Items](Custom-Items)
   * [Sub Schematics](sub-schematics)
 * [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)
+  * [Custom Structure Addons](Custom-Structure-Addons)
