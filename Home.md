@@ -11,6 +11,7 @@ Welcome to the Custom Structures wiki!
     * [Custom Items](Custom-Items)
   * [Sub Schematics](sub-schematics)
 * [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)  
+  * [Custom Structure Addons](Custom-Structure-Addons)
   
 ## Support
 Need additional help? [Check out the support discord](https://discord.gg/xzy4mZZ)
