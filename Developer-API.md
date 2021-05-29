@@ -1,4 +1,4 @@
-Custom Structures provides a robust API allowing developers to manipulate the functionality of the plugin. Currently it is not possible to make custom properties for structures, but it could be in the future.
+Custom Structures provides a robust API allowing developers to manipulate the functionality of the plugin. As of 1.5.8 is is possible to make custom sections/properties for structures. [See more about that here](Custom-Structure-Addons).
 # Using Maven/Gradle
 ![Maven Version](https://www.ryandw11.com/api/repo-badge/maven-releases/com.ryandw11/CustomStructures)
 ## Maven
