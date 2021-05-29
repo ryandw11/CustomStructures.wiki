@@ -71,3 +71,9 @@ Test a structure to ensure it spawn properly. This only tests the schematic spaw
 > Permission: `customstructures.test.spawn`  
   
 Test the internal spawn logic of the plugin to see if the structure can in the chunk the player is standing in. This effectively tests conditions like whitelisted spawn blocks, block level limit, biome, calculated Spawn Y value, and more.
+
+## Addons Command
+> Usage: `/cstruct addons`  
+> Permission: `customstructures.addon`  
+  
+Display the list of enabled addons.  
