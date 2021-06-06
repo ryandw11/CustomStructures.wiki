@@ -15,6 +15,7 @@ Custom Structures provides a robust API allowing developers to manipulate the fu
   <groupId>com.ryandw11</groupId>
   <artifactId>CustomStructures</artifactId>
   <version>1.5.7.3</version>
+  <scope>provided</scope>
 </dependency>
 ```
 
