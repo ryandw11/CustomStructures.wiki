@@ -17,3 +17,6 @@ Welcome to the Custom Structures wiki!
 Need additional help? [Check out the support discord](https://discord.gg/xzy4mZZ)
 ## Issues
 If you have an issue with the plugin please report it [here](https://github.com/ryandw11/CustomStructures/issues).
+
+## Developer Builds
+Developer builds are available at [ci.ryandw11.com](https://ci.ryandw11.com/job/custom-structures/)
