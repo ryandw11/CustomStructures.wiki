@@ -34,6 +34,7 @@ StructureLocation:
   Worlds:
     - world
   SpawnY: top
+  SpawnYHeightMap: 'WORLD_SURFACE'
   CalculateSpawnFirst: true
   Biome: []
   DistanceFromOthers: 200
@@ -159,6 +160,7 @@ StructureLocation:
   Worlds:
     - world
   SpawnY: top
+  SpawnYHeightMap: 'WORLD_SURFACE'
   CalculateSpawnFirst: true
   Biome: []
   DistanceFromOthers: 200
@@ -189,31 +191,40 @@ This controls the Y level the structure spawns at.
 The structure will spawn at its (0, 0, 0) point which is determined by the place where you do `/cstruct createscheme`.  
 
 There are several things that can go here:  
-**Important Note:** There must be quotation ticks around the number. `SpawnY: +5` will not work while `SpawnY: '+5'` will.
 ### top
 `SpawnY: top`  
-This tells the plugin to spawn the structure at ground level. It will spawn *in* the ground. So if the surface is a grass block at a y of 30, than the structure will spawn at y = 30 replacing that block.
-### oceanfloor
-`SpawnY: ocean_floor`
-This tells the plugin to spawn the structure at the floor of the ocean.  
+This tells the plugin to spawn the structure to spawn at the top block. The top block is selected based upon `SpawnYHeightMap`. For example: When `SpawnYHeightMap: 'WORLD_SURFACE'` it will spawn on the surface (including the ocean). See the section on [`SpawnYHeightMap`](#SpawnYHeightmap) for more information.  
+  
+It will spawn *in* the ground. So if the surface is a grass block at a y of 30, than the structure will spawn at y = 30 replacing that block.
 ### Number
 `SpawnY: 10`  
-This tells the plugin to spawn the structure at the Y-Vale of 10.
-### +num
-`SpawnY: '+10'`  
+This tells the plugin to spawn the structure at the Y-Vale of 10.  
+  
+In 1.17+ you can have a datapack that extends the height limit below 0, therefore, negative numbers are valid if you have such as datapack installed. `SpawnY: -10`
+### +[num]
+`SpawnY: '+[10]'`  
 This tells the plugin to spawn the structure 10 blocks above the ground.  
-### -num
-`SpawnY: '-10'`  
+### -[num]
+`SpawnY: '-[10]'`  
 This tells the plugin to spawn the structure 10 blocks below the ground.  
-### [num-num]
-`SpawnY: '[20-30]'`  
+### [num;num]
+`SpawnY: '[20;30]'`  
 This tells the plugin to spawn the structure at a Y-Value between 20 and 30.  
-### +[num-num]
-`SpawnY: '+[3-5]'`  
+### +[num;num]
+`SpawnY: '+[3;5]'`  
 This tells the plugin to spawn the structure between 3 to 5 blocks above the ground.
-### -[num-num]
-`SpawnY: '-[3-5]'`
+### -[num;num]
+`SpawnY: '-[3;5]'`
 This tells the plugin to spawn the structure between 3 to 5 blocks below the ground.
+
+## SpawnYHeightmap
+```yml
+SpawnYHeightmap: 'WORLD_SURFACE'
+```
+This tells the plugin how to pick the top block when `SpawnY` is set to top. You have three options:
+- `WORLD_SURFACE` --> This is the highest non-air block.  
+- `OCEAN_FLOOR` --> The highest non-air, solid block. (The structure will not spawn on top of water). (Note: You will still need to limit the biome to ocean if you want structures to spawn *only* on the ocean floor).  
+- `MOTION_BLOCKING` --> The highest block that blocks motion or contains a fluid. (Not often used)
 
 ## Calculate Spawn First
 ```yml
@@ -324,18 +335,17 @@ spawnInVoid: false
 > Required: no  
 > Value: True or false   
   
-If the structure can spawn in the void. The `spawnInVoid` option must be set to true in the `config.yml`
-file for this option to do anything. The `SpawnY` value must also be an absolute value. An absolute value
+The `SpawnY` value must also be an absolute value. An absolute value
 is a value that is not based off of the ground level. Here is a list of valid and invalid values when this option is set to true:  
   
 Valid Spawn Y Values:
 > `SpawnY: 45`  
-> `SpawnY: [20-30]`  
+> `SpawnY: [20;30]`  
   
 Invalid Spawn Y Values:  
 > `SpawnY: top`  
-> `SpawnY: '+5'`  
-> `SpawnY: +[45-50]`  
+> `SpawnY: '+[5]'`  
+> `SpawnY: +[45;50]`  
 
 # SubSchematics
 ```yml
