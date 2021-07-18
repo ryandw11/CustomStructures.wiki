@@ -2,7 +2,7 @@ Welcome to the Custom Structures wiki!
 ## Navigation
 * [Main Page](https://github.com/ryandw11/CustomStructures/wiki)
 * [Installation](Installation)
-* [Commands & Permissions](Commands)
+* [Commands](Commands)
 * [Updating The Plugin](https://github.com/ryandw11/CustomStructures/wiki/Updating-The-Plugin)
 * [Creating Schematics](Creating-Schematics)
 * [Structure Formatting](Structure-Formatting)
@@ -10,7 +10,9 @@ Welcome to the Custom Structures wiki!
   * [Creating / Editing Loot Tables](Loot-Tables)
     * [Custom Items](Custom-Items)
   * [Sub Schematics](sub-schematics)
-* [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)  
+* [Addons](Addons)
+  * [Custom Biomes](custom-biomes-addon)
+* [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)
   * [Custom Structure Addons](Custom-Structure-Addons)
   
 ## Support
