@@ -11,8 +11,12 @@ Sometimes, major configuration updates occur that requires the plugin to go thro
 </thead>
 <tbody>
 <tr>
+<td>7</td>
+<td>1.6.0+ <b>(current)</b></td>
+</tr>
+<tr>
 <td>6</td>
-<td>1.5.6+ <b>(current)</b></td>
+<td>1.5.6 - 1.5.8</td>
 </tr>
 <tr>
 <td>5</td>
@@ -33,6 +37,49 @@ Sometimes, major configuration updates occur that requires the plugin to go thro
 If you have an outdated version of the plugin you can look above and see what version require an update of the configuration files. Your `configversion` can also be found in the `config.yml` of the plugin. (Never edit the `configversion` or else the plugin will not work).  
   
 Each config version can be automatically updated by the one above it (except version 3 or lower). For example: If you have the configversion 4, than any plugin version in the configversion 5 category will automatically update the version of the plugin. Trying to update a configversion 4 with configversion 6 will not work!
+# Updating from 1.5.8 to 1.6.0
+Thanks to terrain generation changes in 1.17, the way SpawnY works needed to be modified. Even though 1.17 itself did not extend the world height in the base game, it allows datapacks to do so. That means it is now possible for blocks to spawn below Y 0 in 1.17 using datapacks (will be in Vanilla in 1.18).  
+  
+The plugin will automatically update all of your structure files to the new SpawnY format. You should also review [the structure formatting guide](Structure-Formatting#spawny) for the new format.  
+  
+In 1.6.0 the auto updater will automatically make a backup directory within the `CustomStructures` folder that will contain backups of structure files and the config file. There will also be a `.backup` file that keeps track of which structures were already updated. That way if an error occurs mid update, you can fix the error and restart the server for the update to continue from where it left off.  
+  
+1. Ensure that the server is stopped.
+2. Download the new version from spigot and put it in the plugin folder.
+3. Start the server.
+4. Check for console output to see the success message.
+    1. If everything worked you should see something similar to the following messages:
+    ```
+    [15:48:59] [Server thread/INFO]: [CustomStructures] Enabling CustomStructures v1.6.0
+    [15:48:59] [Server thread/INFO]: [CustomStructures] An older version of the plugin has been detected!
+    [15:48:59] [Server thread/INFO]: [CustomStructures] Automatically converting old format into the new one.
+    [15:48:59] [Server thread/INFO]: [CustomStructures] Updating all structure config files...
+    [15:48:59] [Server thread/INFO]: [CustomStructures] Successfully updated the structure: demo!
+    [15:48:59] [Server thread/INFO]: [CustomStructures] Successfully updated the structure: test!
+    [15:48:59] [Server thread/INFO]: [CustomStructures] Successfully updated all structure files to the latest version.
+    [15:48:59] [Server thread/INFO]: [CustomStructures] Please delete the backup folder that was created in the CustomStructures directory after you confirm everything was updated correctly.
+    ```
+    2. If an error occurred you should see an error with an explicit message. Here are some errors that could occur:
+    <details>
+    <summary>View more about possible errors</summary>
+    <pre>
+    <code>
+    [Server thread/ERROR]: [CustomStructures] An error has occurred when updating demo:
+    [Server thread/ERROR]: [CustomStructures] {Long Stack Trace}
+    [Server thread/ERROR]: [CustomStructures] After fixing the error, restart the server for the plugin to continue updating from where it left off.
+    </code>
+    </pre>
+    Fix that issue and restart the server. When the server restarts you should see a message that states:
+    <pre><code>
+    [Server thread/INFO]: [CustomStructures] Previous update attempt detected.
+    [Server thread/INFO]: [CustomStructures] 1 completed structure updates were found. If this is your first time updating to this version of CustomStructures, then please delete the backup directory and restart the server.
+    [Server thread/INFO]: [CustomStructures] The server will now wait 5 seconds to give you a chance to stop the server before the update automatically continues. Press ctrl+c to cancel running the server.
+    </code></pre>
+    Either wait the 5 seconds to continue the update from where it left off at, or stop the server with ctrl+c to prevent the update from continuing.
+    </details>
+5. If you are confidante that everything was updated correctly, delete the `backup` directory in the CustomStructures plugin folder.
+  
+The plugin is now completely updated.
 # Updating from 1.5.5 to 1.5.6
 There has been a slight update to the way loot tables are handled. The auto updater should automatically update the plugin and the configuration file after installing the plugin.
 1. Make a backup (copy) of the `CustomStructures` folder.
