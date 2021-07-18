@@ -14,7 +14,7 @@ Custom Structures provides a robust API allowing developers to manipulate the fu
 <dependency>
   <groupId>com.ryandw11</groupId>
   <artifactId>CustomStructures</artifactId>
-  <version>1.5.8</version>
+  <version>1.6.0</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -27,7 +27,7 @@ repositories {
 ```
 ```gradle
 dependencies {
-    implementation 'com.ryandw11:CustomStructures:1.5.8'
+    implementation 'com.ryandw11:CustomStructures:1.6.0'
 }
 ```
 
