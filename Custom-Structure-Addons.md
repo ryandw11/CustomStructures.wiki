@@ -74,4 +74,6 @@ public void onEnable() {
 You can register as many StructureSections as you want.
 
 # Other Notes
-Be sure to add CustomStructures to the `depends` or `softdepends` list in your plugin.yml file.
+Be sure to add CustomStructures to the `depends` or `softdepends` list in your plugin.yml file.  
+  
+As of 1.6.0 addons that are in used are tracked by [bstats](https://bstats.org/plugin/bukkit/CustomStructures/7056#used_addons).
