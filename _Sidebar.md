@@ -9,5 +9,7 @@ Custom Structure WIKI
   * [Creating / Editing Loot Tables](Loot-Tables)
     * [Custom Items](Custom-Items)
   * [Sub Schematics](sub-schematics)
+* [Addons](Addons)
+  * [Custom Biomes](custom-biomes-addon)
 * [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)
   * [Custom Structure Addons](Custom-Structure-Addons)
