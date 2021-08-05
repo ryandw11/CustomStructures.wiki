@@ -217,9 +217,9 @@ This tells the plugin to spawn the structure between 3 to 5 blocks above the gro
 `SpawnY: '-[3;5]'`
 This tells the plugin to spawn the structure between 3 to 5 blocks below the ground.
 
-## SpawnYHeightmap
+## SpawnYHeightMap
 ```yml
-SpawnYHeightmap: 'WORLD_SURFACE'
+SpawnYHeightMap: 'WORLD_SURFACE'
 ```
 This tells the plugin how to pick the top block when `SpawnY` is set to top. You have three options:
 - `WORLD_SURFACE` --> This is the highest non-air block.  
