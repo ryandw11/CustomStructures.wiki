@@ -62,7 +62,7 @@ This determines how many Items will be chosen from the Items List.
 `item0:` - This is just any name for the item. (There can only be one with this name)  
 `Name: '&1Test'` - This is the name of the item.  
 `Type: 'IRON_SWORD'` - This is what item the item is.  
-`Amount: 1` - Is the amount of items per stack.  
+`Amount: 1` - Is the amount of items to spawn per roll. This can be random range too: `[3;5]`.  
 `Weight: 10` - Determines how often the item will be chosen out of all the items in the loottable. (Higher numbers mean higher chance)  
 ```yml
 Enchantments:
@@ -70,6 +70,8 @@ Enchantments:
       LOOTING: 1
       SHARPNESS: 1
 ```
+For the levels of an enchantment, a random value can be used: `LOOTING: [1;3]`. That will result in a random looting level between 1 and 3. 
+
 This is what enchantments the item will have. Minecraft enchantment names are use here after version 1.5.4.1.
 
 # Adding Custom Items
