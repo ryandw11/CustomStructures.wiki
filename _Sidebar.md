@@ -6,6 +6,7 @@ Custom Structure WIKI
 * [Creating Schematics](Creating-Schematics)
 * [Structure Formatting](Structure-Formatting)
   * [Spawn Mobs In Structures](Mob-Spawning)
+  * [Executing Commands](Command-Groups)
   * [Creating / Editing Loot Tables](Loot-Tables)
     * [Custom Items](Custom-Items)
   * [Sub Schematics](sub-schematics)
