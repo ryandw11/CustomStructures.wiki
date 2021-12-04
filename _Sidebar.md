@@ -7,6 +7,7 @@ Custom Structure WIKI
 * [Structure Formatting](Structure-Formatting)
   * [Spawn Mobs In Structures](Mob-Spawning)
   * [Executing Commands](Command-Groups)
+  * [Spawn Custom NPCs](NPCs-using-Citizens)
   * [Creating / Editing Loot Tables](Loot-Tables)
     * [Custom Items](Custom-Items)
   * [Sub Schematics](sub-schematics)
