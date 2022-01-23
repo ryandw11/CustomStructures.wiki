@@ -17,24 +17,27 @@ Items:
     #Material Type https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
     Type: 'IRON_SWORD'
     #Number of items per stack
-    Amount: 1
+    Amount: [1;3]
     #Determines how often this entry will be chosen out of all the entries in the list.
     Weight: 10
     #List of Enchantments, one item can have multiple enchantments
     Enchantments:
-      #Enchantment name and level
-      LOOTING: 1
+      #Enchantment name and level (As of 1.5.4.2, it is using the Minecraft Names with '_' instead of spaces.)
+      LOOTING: [1;3]
       SHARPNESS: 1
+    Lore:
+      - '&cExample Lore 1'
   item1:
     Name: '&2Test2'
     Type: 'IRON_HELMET'
-    Amount: 1
+    Amount: [1;10]
     Weight: 5
   item2:
     Name: '&3Test3'
     Type: 'ROTTEN_FLESH'
-    Amount: 5
+    Amount: [1;30]
     Weight: 20
+
 ```
 ## Rolls
 ```yml
@@ -74,5 +77,10 @@ For the levels of an enchantment, a random value can be used: `LOOTING: [1;3]`. 
 
 This is what enchantments the item will have. Minecraft enchantment names are use here after version 1.5.4.1.
 
+```yml
+Lore:
+  - '&cExample Lore'
+```
+You can define the lore for an item. This supports the use of color codes.
 # Adding Custom Items
 [See this page here!](Custom-Items)
