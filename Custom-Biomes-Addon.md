@@ -3,7 +3,7 @@ The Custom Biomes addon allows for Custom Structures to support Custom Biomes cr
 ## Installation
 1. Download the addon jar file for your Java version from [ci.ryandw11.com](https://ci.ryandw11.com/job/CSCustomBiomes/)
     1. If your server is running Java 8 - Java 15, then download the one with `Java1.8.jar` at the end. (Supports Minecraft 1.15.x, 1.16.5)
-    2. If your server is running Java 16+, then download the one with `Java16.jar` at the end. (Supports Minecraft 1.15.x, 1.16.5, 1.17.x)
+    2. If your server is running Java 16+, then download the one with `Java16.jar` at the end. (Supports Minecraft 1.15.x, 1.16.5, 1.17.x, 1.18.x)
 2. Put the Jar file within your `plugins` folder like any other plugin.  
 3. Start the server.
 
