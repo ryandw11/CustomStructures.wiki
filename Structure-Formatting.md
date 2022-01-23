@@ -65,7 +65,7 @@ StructureLimitations:
     - Dirt
     - Stone
     - air
-
+  blacklistSpawnBlocks: []
   # This could cause issue with lag depending on how large the search area is.
   BlockLevelLimit:
     # Can be flat or flat_error.
@@ -396,6 +396,8 @@ StructureLimitations:
     - Dirt
     - Stone
     - air
+  
+  blacklistSpawnBlocks: []
 
   BlockLevelLimit:
     mode: flat
@@ -428,6 +430,17 @@ whitelistSpawnBlocks:
 
 A list of blocks that the structure can spawn on. If this does not exist in the config than it is assumed the structure can spawn on all blocks.  
 [For a list of valid block names go here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)
+
+## Blacklist Spawn Blocks
+```yml
+blacklistSpawnBlocks:
+    - SNOW_BLOCK
+    - DIRT
+```
+> Required: no    
+> Value: A valid block name    
+   
+A list of blocks that the structure **cannot** spawn on. [For a list of valid block names go here!](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)
 
 ## Block Level Limit
 ```yml
