@@ -27,8 +27,8 @@ Sometimes, major configuration updates occur that requires the plugin to go thro
 <td>1.4.2-1.5</td>
 </tr>
 <tr>
-<td>< 3</td>
-<td>< 1.4.1 <b>(Must Reinstall Plugin)</b></td>
+<td>&#60; 3</td>
+<td>&#60; 1.4.1 <b>(Must Reinstall Plugin)</b></td>
 </tr>
 </tbody>
 </table>
