@@ -85,6 +85,8 @@ You can define the lore for an item. This supports the use of color codes.
 
 ## Using Loot Tables
 You define what loot tables a structure uses in its configuration file. A loot table can be used by multiple structures and on multiple types of containers.
-[For more information, see the Structure Configuration Guide](Structure-Formatting#loot-tables)
+[For more information, see the Structure Configuration Guide](Structure-Formatting#loot-tables)  
+  
+You can also set a container to specifically use a loot table through the [`/cstruct setLootTable`](Commands#set-loottable-command) command.
 # Adding Custom Items
 [See this page here!](Custom-Items)
