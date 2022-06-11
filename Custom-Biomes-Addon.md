@@ -86,6 +86,7 @@ This allows you to limit the structure to only spawn in biomes within the base t
 Examples Values: `[0.3;0.5]`, `0.32`
 
 ### Category
+> **NOTE:** Removed in 1.19+ (No longer exists in Minecraft)
 ```yml
 Category: 'taiga'
 ```
