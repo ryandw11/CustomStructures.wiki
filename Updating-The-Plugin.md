@@ -37,6 +37,12 @@ Sometimes, major configuration updates occur that requires the plugin to go thro
 If you have an outdated version of the plugin you can look above and see what version require an update of the configuration files. Your `configversion` can also be found in the `config.yml` of the plugin. (Never edit the `configversion` or else the plugin will not work).  
   
 Each config version can be automatically updated by the one above it (except version 3 or lower). For example: If you have the configversion 4, than any plugin version in the configversion 5 category will automatically update the version of the plugin. Trying to update a configversion 4 with configversion 6 will not work!
+
+# Updating from 1.7.1.1 to 1.8.0
+CustomStructures 1.8.0 now require Java 16 to run instead of Java 8. That means that your server must run Java 16 or above in order for CustomStructures to work!  
+  
+No breaking changes have been made to the configuration files.
+
 # Updating from 1.5.8 to 1.6.0
 Thanks to terrain generation changes in 1.17, the way SpawnY works needed to be modified. Even though 1.17 itself did not extend the world height in the base game, it allows datapacks to do so. That means it is now possible for blocks to spawn below Y 0 in 1.17 using datapacks (will be in Vanilla in 1.18).  
   
