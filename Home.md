@@ -16,6 +16,7 @@ Welcome to the Custom Structures wiki!
   * [Custom Biomes](custom-biomes-addon)
 * [Developer API](https://github.com/ryandw11/CustomStructures/wiki/Developer-API)
   * [Custom Structure Addons](Custom-Structure-Addons)
+  * [Bottom Fill Implementations](Bottom-Fill-Implementations)
   
 ## Support
 Need additional help? [Check out the support discord](https://discord.gg/xzy4mZZ)
