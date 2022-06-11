@@ -9,6 +9,12 @@ This page describes the commands in the plugin. You will see the following forma
   
 Registers a custom item to use in loot table. The `{key}` parameter is then put in the loot table to use the custom item. The plugin adds the item that is in your hand while you run the command.
 
+## Addons Command
+> Usage: `/cstruct addons`  
+> Permission: `customstructures.addon`  
+  
+Display the list of enabled addons.  
+
 ## Check Key Command
 > Usage: `/cstruct checkkey`  
 > Permission: `customstructures.checkkey`  
@@ -59,6 +65,12 @@ Find the closest structure to you. This requires the `logStructures` config opti
 > Permission: `customstructures.reload`  
   
 Reload the plugin to apply any changes to the `config.yml` or structure config files.  
+
+## Set LootTable Command
+> Usage: `/cstruct setLootTable {loottable_name}`  
+> Permission: `customstructures.setloottable`  
+  
+When looking at a container, it places an item inside the container which tells the plugin that the container should be populated with a specific loot table. This allows you to do container specific loot tables (for example, each chest in a structure could have a different loot table). (Note: This needs to be done before creating a schematic.)
   
 ## Test Command
 > Usage: `/cstruct test {struct_name}`  
@@ -71,9 +83,3 @@ Test a structure to ensure it spawn properly. This only tests the schematic spaw
 > Permission: `customstructures.test.spawn`  
   
 Test the internal spawn logic of the plugin to see if the structure can in the chunk the player is standing in. This effectively tests conditions like whitelisted spawn blocks, block level limit, biome, calculated Spawn Y value, and more.
-
-## Addons Command
-> Usage: `/cstruct addons`  
-> Permission: `customstructures.addon`  
-  
-Display the list of enabled addons.  
