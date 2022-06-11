@@ -45,6 +45,4 @@ DespawnByDefault: false
 ```
 
 ## Example Usage  
-![](https://user-images.githubusercontent.com/8244729/61462431-ed0e1600-a972-11e9-8b61-aaf2a43ff626.jpg)
-![](https://user-images.githubusercontent.com/8244729/61462433-eda6ac80-a972-11e9-904e-a90a39d28776.jpg)
-![](https://img.ryandw11.com/raw/4aa7a9jw2.png)
+![](https://user-images.githubusercontent.com/8244729/61462431-ed0e1600-a972-11e9-8b61-aaf2a43ff626.jpg)![](https://user-images.githubusercontent.com/8244729/61462433-eda6ac80-a972-11e9-904e-a90a39d28776.jpg)![](https://img.ryandw11.com/raw/4aa7a9jw2.png)
