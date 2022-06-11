@@ -13,4 +13,4 @@ Second Line: `0` or `[0;2]`
   
 ### Example Images:  
 ![Image showcasing the information above.](https://i.imgur.com/gvQRNKJ.png)  
-![Second image showcasing the information above.](https://i.imgur.com/spe2AuH.png)
+![Second image showcasing the information above.](https://img.ryandw11.com/raw/4aafs78gu.png)
