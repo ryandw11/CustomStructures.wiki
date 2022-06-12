@@ -7,6 +7,7 @@ Make sure to install this plugin and test it with a test world so your world doe
 The first step is to download the plugin from [spigot](https://www.spigotmc.org/resources/custom-structures.38249/). Then put it inside of your plugin folder.  
   
 Then start the server, after it finishes starting, stop it immediately without joining and configure the plugin.  
+**Note:** CustomStructures requires Java 16 or above in order to run.  
 
 ## Configuration
 If you go into your plugin folder you can see a new customstructures folder.  
