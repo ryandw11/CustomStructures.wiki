@@ -13,6 +13,7 @@ To create a new structure from in-game all you need to do is run the following c
 - [Sub Schematics](#subschematics)
 - [Structure Limitations](#structure-limitations)
 - [Masks](#masks)
+- [Bottom Space Fill](#bottom-space-fill)
 - [Loot Tables](#loot-tables)
 - [Advanced Formatting](#advanced-formatting)
 
@@ -282,6 +283,7 @@ StructureProperties:
   spawnInWater: true
   spawnInLavaLakes: true
   spawnInVoid: false
+  ignoreWater: false
 ```
 ## Place Air
 ```yml
@@ -347,6 +349,14 @@ Invalid Spawn Y Values:
 > `SpawnY: '+[5]'`  
 > `SpawnY: +[45;50]`  
 
+## Ignore Water
+```yml
+ignoreWater: false
+```
+> Required: no  
+> Value: True or false  
+  
+If set to true then the [Bottom Fill Feature](#Bottom-Space-Fill) will ignore water and replace it with the specified fill block.
 # SubSchematics
 ```yml
 SubSchematics:
@@ -391,6 +401,7 @@ If `UseRotation` is set to true, then the rotation of the sub schematic will be 
 # Structure Limitations
 ```yml
 StructureLimitations:
+  iterationLimit: 20
   whitelistSpawnBlocks:
     - Grass_block
     - Dirt
@@ -416,7 +427,18 @@ StructureLimitations:
   # Delay the replacement of blocks by x seconds.
   replacement_blocks_delay: 0
 ```
-> Required: no
+> Required: no  
+  
+## Iteration Limit
+```yml
+iterationLimit: 20
+```
+> Required: no  
+> Value Type: Integer  
+> Default Value: 2  
+  
+The iteration limit controls how deep sub-schematic recursion spawning can go.  
+**Important Note:** An excessive limit could cause lag or intermittent server crashes. Use this configuration option with moderation.
 ## Whitelist Spawn Blocks
 ```yml
 whitelistSpawnBlocks:
@@ -553,8 +575,33 @@ NegatedBlockMask:
    
 The NegatedBlockMask functions opposite of the BlockTypeMask. Instead of only placing `WHITE_WOOL` the plugin will place every block but `WHITE_WOOL`. This mask essentially functions as a structure void block and works faster than the `replacement_blocks` function.
 
-
-
+# Bottom Space Fill
+```yml
+BottomSpaceFill:
+  'SNOWY_TAIGA,SNOWY_PLAINS': SNOW_BLOCK
+  'DESERT': SANDSTONE
+  'default': DIRT
+```
+> Required: No  
+  
+If present, all air blocks under a structure will be set to the desired fill block according to the biome that the structure is spawning in.
+Ignore blocks are not considered ground blocks, so stuff like plants and trees will be replaced. Water is treated like a ground block unless you have the [`ignoreWater`](#Ignore-Water) property set to true under StructureProperties.  
+The default implementation of this feature may be a little slow for large structures. In the future an addon named `CSFastFill` will be released to fix this issue. You can also have your own implementation of the feature using the [Developer API](Bottom-Fill-Implementations). 
+You can map a single biome to a block:
+```
+'DESERT': SANDSTONE
+```
+Or multiple biomes to a block by a comma separated list:
+```yml
+'SNOWY_TAIGA,SNOWY_PLAINS': SNOW_BLOCK
+```
+If you want to set a default block fill type for any biome not explicitly stated, you can use the `'default'` option:
+```yml
+'default': DIRT
+```
+In the example above all biomes except `SNOWY_TAIGA`, `SNOWY_PLAINS`, and `DESERT`, have bottom fill blocks of dirt.  
+The `'default'` option can be omitted so that if the block type for the biome is not explicitly stated, then nothing will happen.  
+  
 # Loot Tables
 ```yml
 LootTables:
@@ -585,6 +632,9 @@ LootTables:
 In the example above the `lootTable` loot table can spawn in chests and barrels. Each container has its own weight system so loot tables that spawn in a barrel will not interfere with the probability of those that spawn in a chest.  
   
 Valid types are: `CHEST, FURNACE, HOPPER, BREWING_STAND, TRAPPED_CHEST, BARREL` 
+
+## Container Specific Loot Tables
+If you want a specific container to have a specific loot table, you can specify it by using the [`/cstruct setLootTable`](Commands#set-loottable-command) command. Running that command while looking at a container will put a piece of paper in the first item slot of the container, which tells the plugin what loot table the container should have. This will override any loot tables set by the configuration option above for the container. This feature allows for multiple containers of the same type to have different loot table types.
 # Advanced Formatting
 This is not a section of the structure configuration, instead it is a collection of advanced features that can be found in the config.  
   
