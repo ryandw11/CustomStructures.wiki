@@ -11,8 +11,12 @@ Sometimes, major configuration updates occur that requires the plugin to go thro
 </thead>
 <tbody>
 <tr>
+<td>8</td>
+<td>1.8.1+ <b>(current)</b></td>
+</tr>
+<tr>
 <td>7</td>
-<td>1.6.0+ <b>(current)</b></td>
+<td>1.6.0 - 1.8.0 <b>(current)</b></td>
 </tr>
 <tr>
 <td>6</td>
