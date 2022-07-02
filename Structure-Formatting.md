@@ -11,6 +11,7 @@ To create a new structure from in-game all you need to do is run the following c
 - [Structure Location](#structurelocation)
 - [Structure Properties](#structureproperties)
 - [Sub Schematics](#subschematics)
+- [Advanced Sub Schematics](#Advanced-Sub-Schematics)
 - [Structure Limitations](#structure-limitations)
 - [Masks](#masks)
 - [Bottom Space Fill](#bottom-space-fill)
@@ -51,16 +52,25 @@ StructureProperties:
   spawnInWater: true
   spawnInLavaLakes: true
   spawnInVoid: false
+  ignoreWater: false
 
 SubSchematics:
-  Enabled: false
   Schematics:
     demo2:
-      file: 'demo2.schem'
+      File: 'demo2.schem'
+      PlaceAir: false
+      UseRotation: false
+
+AdvancedSubSchematics:
+  CategoryOne:
+    demo2:
+      Weight: 20
+      File: 'demo2.schem'
       PlaceAir: false
       UseRotation: false
 
 StructureLimitations:
+  WorldHeightRestriction: 10
   whitelistSpawnBlocks:
     - GRASS_BLOCK
     - Dirt
@@ -95,6 +105,11 @@ Masks:
 
   NegatedBlockMask:
     - WHITE_WOOL
+
+BottomSpaceFill:
+  'SNOWY_TAIGA,SNOWY_PLAINS': SNOW_BLOCK
+  'DESERT': SANDSTONE
+  'default': DIRT
 
 
 #List of lootTables for this Schematic, name and weight
@@ -363,11 +378,11 @@ SubSchematics:
   Enabled: false
   Schematics:
     schem0:
-      file: 'schem0.schem'
+      File: 'schem0.schem'
       PlaceAir: false
       UseRotation: false
     schem1:
-      file: 'schem1.schem'
+      File: 'schem1.schem'
       PlaceAir: false
       UseRotation: false
 ```
@@ -384,24 +399,41 @@ Choose if you want to enable this feature or not on a structure. (Omitting SubSc
 ```yml
   Schematics:
     schem0:
-      file: 'schem0.schem'
+      File: 'schem0.schem'
       PlaceAir: false
       UseRotation: false
     schem1:
-      file: 'schem1.schem'
+      File: 'schem1.schem'
       PlaceAir: false
       UseRotation: false
 ```
 > Required: yes  
   
 This holds the possible sub-schematics a structure could spawn. The names `schem0` and `schem1` does not matter.  
-The `file` must be a valid schematic file found in the normal `schematics` folder.  
+The `File` must be a valid schematic file found in the normal `schematics` folder.  
 If `UseRotation` is set to true, then the rotation of the sub schematic will be the same as the sign that spawns it in.  
 [See this page for information for how to include sub-schematics in your structure](sub-schematics)
+
+# Advanced Sub-Schematics
+```yml
+AdvancedSubSchematics:
+  CategoryOne:
+    demo2:
+      Weight: 20
+      File: 'demo2.schem'
+      PlaceAir: false
+      UseRotation: false
+```
+> Required: no  
+  
+Advanced Sub-Schematics provides a more advanced way to spawn sub-schematics within a structure. You can use categories to spawn schematics with different probabilities. You can also easily add schematics to a structure without having to change the parent schematic.  
+  
+[Learn more about Advanced Sub-Schematics here!](https://github.com/ryandw11/CustomStructures/wiki/Sub-Schematics#advanced-sub-schematics)
 # Structure Limitations
 ```yml
 StructureLimitations:
   iterationLimit: 20
+  WorldHeightRestriction: 10
   whitelistSpawnBlocks:
     - Grass_block
     - Dirt
@@ -439,6 +471,17 @@ iterationLimit: 20
   
 The iteration limit controls how deep sub-schematic recursion spawning can go.  
 **Important Note:** An excessive limit could cause lag or intermittent server crashes. Use this configuration option with moderation.
+
+## World Height Restriction
+```yml
+WorldHeightRestriction: 10
+```
+> Required: no  
+> Value Type: Integer  
+> Default Value: 0  
+  
+Defines how much vertical space is needed for a structure to spawn. A structure will not spawn at the top of a world if it does not have enough space. In the example above, 10 blocks of vertical space is needed for a structure to spawn.  
+
 ## Whitelist Spawn Blocks
 ```yml
 whitelistSpawnBlocks:
