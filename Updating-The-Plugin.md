@@ -12,11 +12,11 @@ Sometimes, major configuration updates occur that requires the plugin to go thro
 <tbody>
 <tr>
 <td>8</td>
-<td>1.8.1+</td>
+<td>1.8.1+ <b>(current)</b></td>
 </tr>
 <tr>
 <td>7</td>
-<td>1.6.0 - 1.8.0 <b>(current)</b></td>
+<td>1.6.0 - 1.8.0</td>
 </tr>
 <tr>
 <td>6</td>
@@ -41,6 +41,11 @@ Sometimes, major configuration updates occur that requires the plugin to go thro
 If you have an outdated version of the plugin you can look above and see what version require an update of the configuration files. Your `configversion` can also be found in the `config.yml` of the plugin. (Never edit the `configversion` or else the plugin will not work).  
   
 Each config version can be automatically updated by the one above it (except version 3 or lower). For example: If you have the configversion 4, than any plugin version in the configversion 5 category will automatically update the version of the plugin. Trying to update a configversion 4 with configversion 6 will not work!
+
+# Updating from 1.8.0 to 1.8.1
+CustomStructures 1.8.1 changes the config version for a minor correction in the Sub-Schematic configuration format. The plugin should automatically update all structure configuration files for you on plugin startup. Please keep an eye on the logs to watch for any errors or actions that you need to do.  
+  
+**Note:** If you have updated the plugin from a previous config version in the past, be sure to delete your `backup` folder in the CustomStructures plugin folder before continuing.
 
 # Updating from 1.7.1.1 to 1.8.0
 CustomStructures 1.8.0 now requires Java 16 to run instead of Java 8. That means that your server must run Java 16 or above in order for CustomStructures to work!  
