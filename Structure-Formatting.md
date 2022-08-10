@@ -563,10 +563,13 @@ Flat error is the exact same as flat except that there is margin of error. `erro
 ```yml
 replacement_blocks:
     'STONE': 'AIR'
+    'SPONGE': 'GRASS_BLOCK'
 ```
 > Required: No  
   
-This is a simple list that allows you to replace one block type with another block type.   
+This is a simple list that allows you to replace one block type with another block type. You define what blocks you want to replace with what by using a key-value list. The format is as follows: the material on the left is what you want to replace, and the material on the right is what you are replacing the block with. So it is `REPLACEE: REPLACER`. So with the example above: `'STONE': 'AIR'`, Stone blocks are replaced with air blocks.
+
+**Note:** Replacement occurs after the structure is placed. That means existing blocks __can__ be replaced if place air is set to false.   
 [See the list of materials you can use here](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)  
 
 ## Replacement Blocks Delay
