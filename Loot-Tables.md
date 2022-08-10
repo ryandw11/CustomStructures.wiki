@@ -80,6 +80,7 @@ This is what enchantments the item will have. Minecraft enchantment names are us
 ```yml
 Lore:
   - '&cExample Lore'
+  - '&5Lore Line #2'
 ```
 You can define the lore for an item. This supports the use of color codes.
 
