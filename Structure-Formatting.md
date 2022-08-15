@@ -274,7 +274,7 @@ DistanceFromOthers: 200
 > Default Value: 200  
   
 The Distance From Others value determines how far away a structure can spawn from other structures. By default, a structure
-must spawn 200 blocks away from another structure.
+must spawn 200 blocks away from another structure. (**Note:** This takes into account any CustomStructures structure, not just the same type).
 
 ## Spawn Distance
 ```yml
