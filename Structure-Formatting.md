@@ -180,6 +180,7 @@ StructureLocation:
   CalculateSpawnFirst: true
   Biome: []
   DistanceFromOthers: 200
+  DistanceFromSame: 200
   # Set a custom spawn distance for the structures.
   spawn_distance:
     x: 10
@@ -273,8 +274,19 @@ DistanceFromOthers: 200
 > Value: An integer with the distance in blocks.  
 > Default Value: 200  
   
-The Distance From Others value determines how far away a structure can spawn from other structures. By default, a structure
-must spawn 200 blocks away from another structure. (**Note:** This takes into account any CustomStructures structure, not just the same type).
+The Distance From Others is the minimum distance between structures. By default, a structure
+must spawn 200 blocks away from another structure.
+
+## Distance From Same
+```yml
+DistanceFromSame: 200
+```
+> Required: No  
+> Value: An integer with the distance in blocks.  
+> Default Value: 200  
+  
+The Distance From Same is the minimum distance between structures of the same type. By default, a structure
+must spawn 200 blocks away from a structure of the same type.
 
 ## Spawn Distance
 ```yml
