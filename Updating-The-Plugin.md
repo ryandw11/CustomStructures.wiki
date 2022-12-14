@@ -12,7 +12,7 @@ Sometimes, major configuration updates occur that requires the plugin to go thro
 <tbody>
 <tr>
 <td>9</td>
-<td>1.9.0+ <b>(current)</b></td>
+<td>1.9.0+</td>
 </tr>
 <tr>
 <td>8</td>
