@@ -46,6 +46,13 @@ If you have an outdated version of the plugin you can look above and see what ve
   
 Each config version can be automatically updated by the one above it (except version 3 or lower). For example: If you have the configversion 4, than any plugin version in the configversion 5 category will automatically update the version of the plugin. Trying to update a configversion 4 with configversion 6 will not work!
 
+# Updating from 1.8.2 to 1.9.0
+Several major config changes were made in CustomStructures 1.9.0. The naming convention of structure config files have been standardized. The structure of LootTables have also been changed slightly.  
+  
+The plugin's auto updater will update all configuration files for you upon installing the new jar file and restarting the server.  
+  
+**Note:** If you have updated the plugin from a previous config version in the past, be sure to delete your `backup` folder in the CustomStructures plugin folder before continuing.  
+
 # Updating from 1.8.0 to 1.8.1
 CustomStructures 1.8.1 changes the config version for a minor correction in the Sub-Schematic configuration format. The plugin should automatically update all structure configuration files for you on plugin startup. Please keep an eye on the logs to watch for any errors or actions that you need to do.  
   
