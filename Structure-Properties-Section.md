@@ -14,7 +14,7 @@ The `PlaceAir` property determines whether or not the air in the schematic will 
 ```yml
 PlaceAir: true
 ```
-**Note:** This property does not apply to sub-schematics.
+**Note:** This property does not apply to sub-schematics.  
 **Did you know?** If you only want air in specific sections of your structure you can use the [ReplaceBlocks]() or [SourceMask]() properties depending on what you desire.
   
 ---
