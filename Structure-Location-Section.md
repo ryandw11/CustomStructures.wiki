@@ -168,7 +168,9 @@ SpawnDistance:
   x: 500
   z: 500
 ```
+  
 In the example above, a 500x500 block grid is marked as off-limits for the structure to spawn in. So any instance of this structure must have an `x > 500` and a `z > 500`.
+  
 ---  
 > **Quick Reference:**  
 > Required: False  
