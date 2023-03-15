@@ -37,6 +37,11 @@ You define where a schematic is placed within the main structure schematic by pl
 ```
 ![An example image showing the format above on a sign.](https://img.ryandw11.com/raw/f92ev3u0g.png)  
 When the structure is spawned, any `[advschem]` signs will be placed using a randomly picked structure for the designated category. You can place any `[advschem]` or `[schem] sign in a subschematic. (The same goes for any Structure Sign).  
+  
+---
+> **Quick Reference:**  
+> Required: False  
+> Default Behavior: Feature Disabled  
 
 ## Simple SubSchematics
 Simple `SubSchematics` are the outdated way of creating subschematics. It still exists mainly for compatibility reasons.
@@ -64,6 +69,12 @@ The `##` references the schematic to spawn from the definition list. The list is
 You can use a range to define a subsection of the list to spawn. An example would be: `[0;2]`, which means that a random schematic from 0 to 2 (inclusive) will be picked to spawn. All schematics have an equal probability of spawning, you will need to use AdvancedSubSchematics for finely tuned probability control.   
 **Note:** Ensure the following condition holds true for the range: `x < y`.  
 ![Image showing an example sign of the two possible sign configurations.](https://img.ryandw11.com/raw/f92zbnadi.png)
+  
+---
+> **Quick Reference:**  
+> Required: False  
+> Default Behavior: Feature Disabled  
+  
 ## General Schematic Definition
 The general layout for defining a schematic in the SubSchematic configuration sections is as follows:
 ```yml
@@ -151,9 +162,64 @@ VerticalRepositioning:
         NoPointSolution: ''
 ```
 </details>
+   
+---
+> **Quick Reference:**  
+> Required: False  
+> Default Behavior: Feature Disabled   
 #### Range
-The `Range` sub-property allows you to configure to local range of y values where your structure is allowed to spawn relative to the y-position of the sign. Setting this value allows you to define 
-
+The `Range` sub-property allows you to configure a local range of y values where your structure is allowed to spawn relative to the y-position of the sign.
+```yml
+Range: '[-10;20]'
+```
+In the example above, your subschematic is allowed to spawn 10 blocks below to sign up to 20 blocks above the sign. All range values must follow the format of `[x;y]` where `x < y`.
+  
+---
+> **Quick Reference:**  
+> Required: False  
+> Value: Integer Range  
+> Default Value: No Range    
+  
+#### SpawnY
+The `SpawnY` property functions the same as the one for the primary structure. `SpawnY` determines how the y-position of the subschematic will be selected. [See the main `SpawnY` documentation for more information.](Structure-Location-Section#spawn-y)
+```yml
+SpawnY: 'top'
+```
+If the selected y-level is not in the range provided by the `Range` property, then the `NoPointSolution` property is used as a fallback to determine what will happen to the subschematic.
+  
+---
+> **Quick Reference:**  
+> Required: True  
+> Value: SpawnY String  
+> Default Value: None (Required)    
+  
+#### SpawnY Height Map
+This property functions the same as the one for the primary structure. It determines which HeightMap is used to determine the surface block. [See the main `SpawnYHeightMap` documentation for more information.](Structure-Location-Section#spawny-height-map).
+```yml
+SpawnYHeightMap: 'WORLD_SURFACE'
+```
+  
+---
+> **Quick Reference:**  
+> Required: False  
+> Value: HeightMap Enumeration  
+> Default Value: `'WORLD_SURFACE'`    
+  
+#### No Point Solution
+The `NoPointSolution` property is used as a fallback to determine what happens when the selected y-value is outside of the range defined by the `Range` property. There are 3 possible options:
+- `'CURRENT'`: The subschematic spawns at the same y-level as the sign.  
+- `'PREVENT_SPAWN'`: The subschematic will not be spawned in.  
+- `{Stylized Integer}`: An integer y-value (`'10'`) or a range of y-values (`'[20;50]'`) for a value to be randomly selected.  
+```yml
+NoPointSolution: 'CURRENT'
+```
+  
+---
+> **Quick Reference:**  
+> Required: False  
+> Value: Varies  
+> Default Value: `'CURRENT'`    
+  
 ### Properties Inherited From Parent Structure
 The following properties are inherited from the parent structure:
 - [`ReplaceBlocks`]()
@@ -164,4 +230,9 @@ The following properties are inherited from the parent structure:
 
 That means that the properties above will also be applied to any subschematics. For example, any blocks set to be replaced in the `ReplaceBlocks` property will also be replaced in the subschematic.  
 
-## 
+## Recursive Structures
+Recursive Structures are structures that have subschematics that spawn other subschematics. Examples of recursive structures are Dungeons and Villages.  
+  
+When creating a recursive structure it is important for you to have a `base case` subschematic. A `base case` subschematic is a subschematic that does not spawn any subschematics. Without a base case your structure will never stop spawning, and will cause the server to crash. To prevent something like that from happening on accident, CustomStructures has a fail safe mechanism called the [`IterationLimit`](). The `IterationLimit` defines how deep the recursion subschematic spawning is allowed go. By default the `IterationLimit` is set to the small value of 2 to prevent accidental recursion from occuring. You will need to manually increase that limit in order to take advantage of recursive structures.  
+  
+**Note:** It is recommended to not exceed 25-30 consecutive recursive spawns. Ensure that your base case schematic is not extremely rare.  
