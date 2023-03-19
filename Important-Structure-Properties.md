@@ -11,7 +11,7 @@ To define the schematic used, the global level `schematic` property is set at th
 Schematic: 'demo.schem'
 ```
   
-**Did you know?** You can define additional schematics to be pasted in when a structure spawns to create more advanced structures (like dungeons or villages). See [SubSchematics]() for more information.
+**Did you know?** You can define additional schematics to be pasted in when a structure spawns to create more advanced structures (like dungeons or villages). See [SubSchematics](Structure-Sub-Schematics) for more information.
 
 ### Compiled Schematics
 Compiled schematics speed up the time it takes to spawn a large structure. It works by pre-determining all the positions of the signs in the schematic that would need to be replaced. [See how to create them here.](Advanced-Formatting#compiled-schematics)
