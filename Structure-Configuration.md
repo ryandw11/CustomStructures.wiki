@@ -1,3 +1,6 @@
+---
+> This page is for CustomStructure 1.9.0 and above (the most recent version of the plugin). [Click here for the older structure configuration formatting guide.](Old-Structure-Formatting)
+---
 # Creating a New Structure
 To create a new structure from in-game all you need to do is run the following command:
 ```
@@ -55,9 +58,13 @@ Sign configurations are used to place objects within structures. These objects i
 
 ### Sign Configurations
 - [Mob Signs]()
-- [SubSchematics]()
+  - Spawn vanilla mobs or mobs from the `MythicMobs` plugin.
+- [SubSchematics](Structure-Sub-Schematics)
+  - Spawn SubSchematics in your structure. (Includes structure configuration portion).
 - [NPC Signs]()
+  - Spawn custom NPCs from the `Citizens2` plugin.
 - [Command Signs]()
+  - Run commands when a structure is placed.
 
 #### Custom Sign Configurations
 Developers can define custom sign configurations in their plugins that will be handled by CustomStructures.  
