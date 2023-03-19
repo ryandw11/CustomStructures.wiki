@@ -1,4 +1,8 @@
-As of 1.5.8 Custom Structures introduced the ability for plugin developers to make addons. Addons allow developers to introduce custom functionality for structure spawning and be configurable in the normal structure config.
+CustomStructure Addons allow developers to introduce custom functionality to interface their plugin with CustomStructures. An addon allows developers to add the following:
+1) A custom Structure Property Section.
+2) A custom Structure Configuration Sign.
+3) A custom LootTable.
+4) A custom Config Loot Item type.
 
 # Creating an Addon
 To create an addon you need to use the `CustomStructureAddon` class to create an addon in the `onEnable` method of your plugin. An instance of your plugin is required by the constructor. The name and authors of a plugin are automatically obtained from the plugin. Register the addon using the method provided in the CustomStructuresAPI class.
@@ -12,7 +16,7 @@ public void onEnable() {
 }
 ```
 
-# Creating a Structure Section
+# Creating a Structure Property Section
 In order to implement custom spawn functionality for structures you need to create a Structure Section. You can do that by implementing the `StructureSection` interface.
 ```java
 public class ExampleSection implements StructureSection {
@@ -24,7 +28,7 @@ public class ExampleSection implements StructureSection {
 
     @Override
     public String getName() {
-        return "MyPluginExampleSection";
+        return "ExampleSection";
     }
 
     @Override
@@ -76,4 +80,4 @@ You can register as many StructureSections as you want.
 # Other Notes
 Be sure to add CustomStructures to the `depends` or `softdepends` list in your plugin.yml file.  
   
-As of 1.6.0 addons that are in used are tracked by [bstats](https://bstats.org/plugin/bukkit/CustomStructures/7056#used_addons).
+Addons that are in use are tracked by [bstats](https://bstats.org/plugin/bukkit/CustomStructures/7056#used_addons).
