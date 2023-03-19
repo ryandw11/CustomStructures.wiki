@@ -5,8 +5,8 @@ CustomStructures provides a robust API allowing developers to support CustomStru
 **Major API Features:**
 - [Custom Structure Addon](Custom-Structure-Addons)
 - [Bottom Fill Implementation](Bottom-Fill-Implementations)
-- [Custom Structure Signs]()
-- [Custom Loot Tables or Loot Items]()
+- [Custom Structure Signs](Structure-Configuration-Signs)
+- [Custom Loot Tables or Loot Items](Custom-Loot-Tables-and-Loot-Items)
   
 # Adding as a Dependency
 You can use Maven or Gradle to add CustomStructures as a dependency to access its API.  
