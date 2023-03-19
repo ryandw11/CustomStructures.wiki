@@ -24,3 +24,5 @@ Custom Structure WIKI
 * [Developer API](Developer-API)
   * [Custom Structure Addons](Custom-Structure-Addons)
   * [Bottom Fill Implementations](Bottom-Fill-Implementations)
+  * [Custom Structure Signs](Structure-Configuration-Signs)
+  * [Custom Loot Tables or Loot Items](Custom-Loot-Tables-and-Loot-Items)
