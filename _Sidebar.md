@@ -14,10 +14,10 @@ Custom Structure WIKI
     * [Bottom Space Fill](Bottom-Space-Fill)
     * [Loot Tables](Loot-Tables)
   * Configuration Signs
-    * [Mob Signs]()
+    * [Mob Signs](Mob-Signs)
     * [SubSchematics](Structure-Sub-Schematics)
-    * [NPC Signs]()
-    * [Command Signs]()
+    * [NPC Signs](NPC-Signs)
+    * [Command Signs](Command-Signs)
 * [Updating The Plugin](Updating-The-Plugin)
 * [Addons](Addons)
   * [Custom Biomes](custom-biomes-addon)
