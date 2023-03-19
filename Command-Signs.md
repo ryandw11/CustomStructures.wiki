@@ -45,6 +45,7 @@ SaySomething
 Here is an example that protects a structure using world guard.
 ```yml
 ProtectStructure:
+  - '/world <world>'
   - '/pos1 <minX>,<minY>,<minZ>'
   - '/pos2 <maxX>,<maxY>,<maxZ>'
   - 'rg -w <world> define <uuid>'
