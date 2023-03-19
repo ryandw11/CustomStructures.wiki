@@ -1,10 +1,12 @@
-You can spawn in custom NPCs using the [Citizens](https://www.spigotmc.org/resources/citizens.13811/) plugin.  
+You can spawn in custom NPCs using the [Citizens 2](https://www.spigotmc.org/resources/citizens.13811/) plugin.  
+  
 Custom NPCs are configured from the `npcs.yml` configuration file in the CustomStructures folder.
+  
 # Creating NPCs
 Here is an example NPC that you can create:
 ```yml
 ExampleNPC:
-  entityType: PLAYER
+  entityType: 'PLAYER'
   skinUrl: "https://img.ryandw11.com/raw/wsaz492rc.png"
   name: "Fake Ryandw11"
   commandsOnCreate:
