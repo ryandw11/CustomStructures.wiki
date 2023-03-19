@@ -160,4 +160,14 @@ In the example above, all stone blocks are replaced with air and all sponge bloc
 > Default Value: No Replaced Blocks  
   
 ## Replace Block Delay
-The `ReplaceBlockDelay` property allows you to set a delay for when a structure will
+The `ReplaceBlockDelay` property allows you to set a delay between when the structure spawns the schematic, and when it performs any block replacement (this includes chest content replacement and sign replacement).  
+```yml
+ReplaceBlockDelay: 0
+```
+**Note:** If you are using FAWE or some other asynchronous WorldEdit plugin, then you will need to modify this value.  
+  
+---
+> **Quick Reference:**  
+> Required: False  
+> Value Type: Double (In Seconds)  
+> Default Value: 0  
