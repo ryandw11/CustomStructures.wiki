@@ -15,7 +15,7 @@ The `PlaceAir` property determines whether or not the air in the schematic will 
 PlaceAir: true
 ```
 **Note:** This property does not apply to sub-schematics.  
-**Did you know?** If you only want air in specific sections of your structure you can use the [ReplaceBlocks]() or [SourceMask]() properties depending on what you desire.
+**Did you know?** If you only want air in specific sections of your structure you can use the [ReplaceBlocks](Structure-Limitations-Section#replace-blocks) or [SourceMask](Structure-Masks#source-mask) properties depending on what you desire.
   
 ---
 > **Quick Reference:**  
@@ -85,7 +85,7 @@ Setting this property to true adds some additional limits to the `SpawnY` proper
 > Default Value: False  
 
 ## Ignore Water
-The `IgnoreWater` property determines whether or not the [BottomFill]() property will ignore water when it performs a block fill. So if this property is set to true, the water will be replaced with the block of your choice.  
+The `IgnoreWater` property determines whether or not the [BottomFill](Bottom-Space-Fill) property will ignore water when it performs a block fill. So if this property is set to true, the water will be replaced with the block of your choice.  
 ```yml
 IgnoreWater: true
 ```
