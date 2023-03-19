@@ -1,4 +1,4 @@
- Mobs can be spawned using signs in schematics. There are two types of signs:
+ You can use Mob Signs to spawn mobs. There are two types of mob signs:
 - `[mythicmob]` - Spawns a Mythical Mob  
 - `[mob]` - Spawns a vanilla mob.  
 
@@ -45,4 +45,6 @@ DespawnByDefault: false
 ```
 
 ## Example Usage  
-![](https://user-images.githubusercontent.com/8244729/61462431-ed0e1600-a972-11e9-8b61-aaf2a43ff626.jpg)![](https://user-images.githubusercontent.com/8244729/61462433-eda6ac80-a972-11e9-904e-a90a39d28776.jpg)![](https://img.ryandw11.com/raw/4aa7a9jw2.png)
+![Example of a single mob.](https://img.ryandw11.com/raw/ff369z8lz.png)
+![Example of spawning multiple mobs.](https://img.ryandw11.com/raw/ff367l8kj.png)
+![Example of spawning a mythic mob.](https://img.ryandw11.com/raw/ff3656s8o.png)
