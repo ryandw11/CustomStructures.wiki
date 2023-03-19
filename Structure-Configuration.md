@@ -57,13 +57,13 @@ Developers of other plugins can define custom property sections which can be use
 Sign configurations are used to place objects within structures. These objects include `NPCs`, `Mobs`, `SubSchematics`, and more. Sign configurations work by placing signs with a specific prefix on the first line in a schematic. Those signs are then replaced and the specified functionality is triggered. Sign configurations also work in placed `SubSchematics`, not just in the main schematic.
 
 ### Sign Configurations
-- [Mob Signs]()
+- [Mob Signs](Mob-Signs)
   - Spawn vanilla mobs or mobs from the `MythicMobs` plugin.
 - [SubSchematics](Structure-Sub-Schematics)
   - Spawn SubSchematics in your structure. (Includes structure configuration portion).
-- [NPC Signs]()
+- [NPC Signs](NPC-Signs)
   - Spawn custom NPCs from the `Citizens2` plugin.
-- [Command Signs]()
+- [Command Signs](Command-Signs)
   - Run commands when a structure is placed.
 
 #### Custom Sign Configurations
