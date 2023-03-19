@@ -1,93 +1,238 @@
-Everytime a structure is spawned the plugin will search for all the containers (chests, brewingstands, furnaces, ...) and fill them with the loottable content. Loottables can be configured using yaml files in the lootTables folder.
+LootTables replace the contents of containers within structures. There are two parts to defining Loot Tables for a structure:
+1) The creation of LootTables through loot table configuration files.
+2) Defining what LootTables a structure can use.
+  
+There are also three types of LootTables:
+1) Configuration Loot Tables
+2) Minecraft Loot Tables
+3) Plugin Defined Loot Tables
+  
+You only need to create loot table configuration files if you are using method #1 for your LootTables. You can also mix and match all 3 loot tables within a structure.
 
-## Creating a Loot Table
-First open the CustomStructures folder. Inside it is a lootTables folder, open it. Inside is a file named `lootTable.yml`. Click on that file and press `ctrl + c` to copy the file. Then click on the background of the file explorer (unselect the file) and press `ctrl + v` to paste the file. You now have a template for your new lootTable.
-
-## Editing the Loot Table files.
+# Loot Table Configuration Files
+LootTable configuration files allow you to define a custom LootTables through the CustomStructure plugin. Loot Table configuration files are defined in the `CustomStructures\lootTables` folder. There is no command to create a new LootTable, so you must manually add a new `.yml` file. That name of that new file is also the name of your loot table. By default a `lootTable.yml` configuration file exists for you to use as an example. You can copy its contents if you don't want to create a new loot table from scratch.
+## Example Configuration File
 ```yml
-#LootTable Example
-#You can create as many files as you want, each file represents a loot table
-
-#Determines how many Items will be chosen from the Items list bellow
 Rolls:  3
 Items:
   item0:
-    #Item custom Name, you can use color codes (https://minecraft.tools/en/color-code.php)
     Name: '&1Test'
-    #Material Type https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
-    Type: 'IRON_SWORD'
-    #Number of items per stack
-    Amount: [1;3]
-    #Determines how often this entry will be chosen out of all the entries in the list.
+    Type: 'STANDARD'
+    Material: 'IRON_SWORD'
+    Amount: 1
     Weight: 10
-    #List of Enchantments, one item can have multiple enchantments
     Enchantments:
-      #Enchantment name and level (As of 1.5.4.2, it is using the Minecraft Names with '_' instead of spaces.)
-      LOOTING: [1;3]
+      LOOTING: 1
       SHARPNESS: 1
     Lore:
       - '&cExample Lore 1'
   item1:
     Name: '&2Test2'
-    Type: 'IRON_HELMET'
-    Amount: [1;10]
+    Type: 'STANDARD'
+    Material: 'IRON_HELMET'
+    Amount: 1
     Weight: 5
   item2:
     Name: '&3Test3'
-    Type: 'ROTTEN_FLESH'
-    Amount: [1;30]
+    Type: 'STANDARD'
+    Material: 'ROTTEN_FLESH'
+    Amount: 5
     Weight: 20
-
 ```
-## Rolls
+## Configuration
+### Rolls
 ```yml
 Rolls: 3
 ```
-This determines how many Items will be chosen from the Items List.
-
-## Items
+This determines how many items will be chosen from the items list. (An item can be selected more than one).
+### Items
 ```yml
   item0:
-    #Item custom Name, you can use color codes (https://minecraft.tools/en/color-code.php)
     Name: '&1Test'
-    #Material Type https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
-    Type: 'IRON_SWORD'
-    #Number of items per stack
+    Type: 'STANDARD'
+    Material: 'IRON_SWORD'
     Amount: 1
-    #Determines how often this entry will be chosen out of all the entries in the list.
     Weight: 10
-    #List of Enchantments, one item can have multiple enchantments
     Enchantments:
-      #Enchantment name and level (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/enchantments/Enchantment.html)
       LOOTING: 1
       SHARPNESS: 1
 ```
-`item0:` - This is just any name for the item. (There can only be one with this name)  
-`Name: '&1Test'` - This is the name of the item.  
-`Type: 'IRON_SWORD'` - This is what item the item is.  
-`Amount: 1` - Is the amount of items to spawn per roll. This can be random range too: `[3;5]`.  
-`Weight: 10` - Determines how often the item will be chosen out of all the items in the loottable. (Higher numbers mean higher chance)  
+`item0:` Is a unique name of the item (this is not the same as the display name and will not appear in game).  
+    
+There can many different types of items. The properties you can define for an item depend on its type. CustomStructures has `STANDARD` and `CUSTOM` items built-in. [See the Custom Item page for more information about them.](Custom-Items)  
+  
+Developers of other plugins can also define custom item types. In this case, refer to their documentation for information about what properties are available.  
+  
+All items have the following standard properties:
+- Type
+- Amount
+- Weight
+
+Below are the properties for Standard items; however, the information for `Type`, `Weight`, and `Amount` apply to all items.  
+#### Name
+```yml
+Name: '&1Test'
+```
+This is the display name of the item. You can use fancy colors and formatting here.  
+  
+---
+> **Quick Reference:**  
+> Item Type: `STANDARD`  
+> Required: True  
+> Value: String  
+> Default Value: None (Required)  
+  
+#### Type 
+```yml
+Type: 'STANDARD'
+```
+This defines what type the item is. The options are: `STANDARD` and `CUSTOM`.  
+The developers of other plugins can also define custom item types. [See the Developer API page for more information for how to create one.]()  
+  
+---
+> **Quick Reference:**  
+> Item Type: ALL  
+> Required: True  
+> Value: String  
+> Default Value: None (Required)  
+  
+#### Material
+```yml
+Material: 'IRON_SWORD'
+```
+Define the material of the item. [See the list of all valid materials here.](https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html).
+  
+---
+> **Quick Reference:**  
+> Item Type: `STANDARD`  
+> Required: True  
+> Value: Material String Enumeration  
+> Default Value: None (Required)  
+  
+#### Amount
+```yml
+Amount: 1
+```
+This is the amount of items to spawn per roll. This property also accepts a range value: `[3;5]`.  
+  
+---
+> **Quick Reference:**  
+> Item Type: ALL  
+> Required: False  
+> Value: Stylized Integer  
+> Default Value: 1  
+  
+#### Weight
+```yml
+Weight: 10
+```
+The `Weight` property determines how often the item will be chosen out of all the items in the LootTable.  
+[See the page dedicated to Weighted Probability for more information.]()  
+  
+---
+> **Quick Reference:**  
+> Item Type: ALL  
+> Required: True  
+> Value: Integer  
+> Default Value: None (Required)  
+  
+#### Enchantments 
 ```yml
 Enchantments:
       #Enchantment name and level
       LOOTING: 1
       SHARPNESS: 1
 ```
-For the levels of an enchantment, a random value can be used: `LOOTING: [1;3]`. That will result in a random looting level between 1 and 3. 
+For the levels of an enchantment, a ranged value can be used: `LOOTING: [1;3]`. That will result in a random looting level between 1 and 3. 
 
-This is what enchantments the item will have. Minecraft enchantment names are use here after version 1.5.4.1.
-
+This is what enchantments the item will have. Minecraft enchantment names are used.
+  
+---
+> **Quick Reference:**  
+> Item Type: `STANDARD`  
+> Required: False  
+> Value: Key-Value Pair  
+> Default Value: No Enchantments  
+  
+#### Lore
 ```yml
 Lore:
   - '&cExample Lore'
   - '&5Lore Line #2'
 ```
 You can define the lore for an item. This supports the use of color codes.
-
-## Using Loot Tables
-You define what loot tables a structure uses in its configuration file. A loot table can be used by multiple structures and on multiple types of containers.
-[For more information, see the Structure Configuration Guide](Structure-Formatting#loot-tables)  
   
-You can also set a container to specifically use a loot table through the [`/cstruct setLootTable`](Commands#set-loottable-command) command.
-# Adding Custom Items
-[See this page here!](Custom-Items)
+---
+> **Quick Reference:**  
+> Item Type: `STANDARD`  
+> Required: False  
+> Value: String List  
+> Default Value: No Lore  
+  
+#### Key
+```yml
+Key: 'MY_KEY'
+```
+This property is only used by `CUSTOM` items. The `Key` property defines what custom item will be used. 
+[See the Custom Item page for more information.](Custom-Items)
+  
+---
+> **Quick Reference:**  
+> Item Type: `CUSTOM`  
+> Required: True  
+> Value: String  
+> Default Value: None (Required)  
+  
+# Using Loot Tables
+You define what LootTables a structure can use in the `LootTables` property section of the structure configuration file. This allows you to use a single LootTable is multiple structures.  
+  
+```yml
+LootTables:
+  CHEST:
+    lootTable: 5
+    lootTableTwo: 4
+  BARREL:
+    lootTable: 5
+```
+This property takes the form of:
+```yml
+ContainerType:
+  LootTableName: {Weight}
+```
+`ContainerType` is the type of container that the LootTables below it can spawn in. Valid container types are: `CHEST`, `FURANCE`, `HOPPER`, `BREWING_STAND`, `TRAPPED_CHEST`, `BARREL`, and `SHULKER`.  
+  
+Each container type has its own probability system. The probability system used by LootTables is the familiar Weighted Probability system. [See the Weighted Probability page for more details.]()
+  
+Loot Table Names can be 3 possible values:
+1) A Configuration Loot Table
+2) A Minecraft Loot Table
+3) A Plugin Defined Loot Table
+
+## Configuration Loot Table
+To use a configuration loot table, just use the same name as the file name. So if you have a configuration loot table in the file `MyLootTable.yml`, then you can use it by putting `MyLootTable: 5`.
+
+## Minecraft Loot Tables
+CustomStructures allow you to use Loot Tables defined by vanilla Minecraft or Loot Tables defined by datapacks. You specify a Minecraft LootTable to use by doing `namespace:table_name`.
+```yml
+'minecraft:chests/abandoned_mineshaft': 5
+```
+The example above will add the abandoned mineshaft chest loot table. Here is a list of all vanilla loot tables (3rd party):  
+[https://mcreator.net/wiki/minecraft-vanilla-loot-tables-list](https://mcreator.net/wiki/minecraft-vanilla-loot-tables-list)
+   
+```yml
+'datapack:loot_table': 5
+```
+The example above will add a loot table from an enabled datapack. `datapack` is the name of the datapack namespace, while `loot_table` is the name of the loot table to use.
+
+## Plugin Defined Loot Tables
+Plugin developers can programmatically define loot tables for use. To use a plugin defined loot table, just put the name that the developer selected for it:
+```yml
+MyCustomPluginLootTable: 5
+```
+[See the Developer API page for how to create custom loot tables.]()
+
+# Set a Container's Loot Table Explicitly
+It is possible to set a single container's loot table explicitly. This will make it so that specific container will always spawn with the same loot table. You can configure this by using the [`/cstruct setLootTable`](Commands#set-loottable-command) when looking at the specific container. This needs to be done before creating the schematic of the structure. Running that command while looking at a container will put a piece of paper in the first item slot of the container, which tells the plugin what loot table the container should have.
+
+# Testing a Loot Table
+It is possible to test a LootTable by running the [`/cstruct testLootTable`]() command. Running that command while looking at a container will replace any existing contents with ones from the specified loot table. You can test all 3 types of loot tables using this command.
