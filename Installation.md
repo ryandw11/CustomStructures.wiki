@@ -21,7 +21,7 @@ That list contains the name of all of the structures to spawn. If a structure's 
 **Note:** This plugin does not come with any pre-made structures or schematics.  
   
 ## Editing and Creating Structure Files
-[Click here to see how structure files are formatted.](Structure-Formatting)
+[Click here to see how structure files are formatted.](Structure-Configuration)
 
 ## Creating and Including Schematics
-[Click here to see how schematics are used with this pluign.](Creating-Schematics)
+[Click here to see how schematics are used with this plugin.](Creating-Schematics)
