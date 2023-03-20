@@ -53,12 +53,14 @@ Get the Custom Item with the given key: `{key}`.
 List all of the active structures.  
 
 ## Nearby Command
-> Usage: `/cstruct nearby`  
+> Usage: `/cstruct nearby [structName] [limit]`  
 > Permission: `customstructures.findnearby`  
   
-Find the closest structure to you. This requires the `logStructures` config option to be set to true.  
+Find the closest structure to you. You can specify a specific structure to find and how many structures you would like to find.  
   
-**Note:** This command is resource intensive. Only give trusted players the ability to use this command.  
+This requires the `logStructures` config option to be set to true.  
+  
+**Note:** This command is resource intensive. Only give trusted players the ability to use this command. (Version 1.9.0 makes this far less resource intensive).  
   
 ## Reload Command
 > Usage: `/cstruct reload`  
@@ -77,6 +79,14 @@ When looking at a container, it places an item inside the container which tells 
 > Permission: `customstructures.test`
   
 Test a structure to ensure it spawn properly. This only tests the schematic spawning, container loot tables, and block replacement.  
+
+## Test Loot Table Command
+> Usage: `/cstruct testLootTable {lootTableName}`  
+> Permission: `customstructures.test.loottable`  
+  
+Test a LootTable by filling the contents of the container you are looking at. You must look at a container while running this command.  
+  
+You can test configuration loot tables, minecraft loot tables, or plugin defined loot tables.  
   
 ## Test Spawn Command
 > Usage: `/cstruct testspawn {struct_name}`  
