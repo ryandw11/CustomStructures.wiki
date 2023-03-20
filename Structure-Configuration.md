@@ -68,4 +68,4 @@ Sign configurations are used to place objects within structures. These objects i
 
 #### Custom Sign Configurations
 Developers can define custom sign configurations in their plugins that will be handled by CustomStructures.  
-[See the Developer API page for more information.]()
+[See the Developer API page for more information.](Structure-Configuration-Signs)
