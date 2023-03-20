@@ -18,6 +18,7 @@ Custom Structure WIKI
     * [SubSchematics](Structure-Sub-Schematics)
     * [NPC Signs](NPC-Signs)
     * [Command Signs](Command-Signs)
+  * [Weighted Probability](Weighted-Probability)
 * [Updating The Plugin](Updating-The-Plugin)
 * [Addons](Addons)
   * [Custom Biomes](custom-biomes-addon)
