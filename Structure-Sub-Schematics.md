@@ -87,7 +87,7 @@ demo2:
 First is the name of the schematic you are adding. In the example above the name of the schematic is `demo2`. Currently the name of the schematic is not important, as it is never used. The only important thing is that it is unique and the names are never duplicated.
 
 ### Weight
-Weight is only used by schematics placed in the `AdvancedSubSchematics` section. The weights are what determines the probability of a schematic spawning for a category. This is the same probability system used by the LootTables. The most important thing to know is that a schematic is more likely to spawn the higher you set the weight (when compared to other schematics). [See the page on weighted probability for a detailed explanation on the math behind this.]()  
+Weight is only used by schematics placed in the `AdvancedSubSchematics` section. The weights are what determines the probability of a schematic spawning for a category. This is the same probability system used by the LootTables. The most important thing to know is that a schematic is more likely to spawn the higher you set the weight (when compared to other schematics). [See the page on weighted probability for a detailed explanation on the math behind this.](Weighted-Probability)  
 ```yml
 Weight: 20
 ```
@@ -222,17 +222,17 @@ NoPointSolution: 'CURRENT'
   
 ### Properties Inherited From Parent Structure
 The following properties are inherited from the parent structure:
-- [`ReplaceBlocks`]()
-- [`SourceMask`]()
-- [`TargetMask`]()
-- [`BottomSpaceFill`]()
-- [`LootTables`]()
+- [`ReplaceBlocks`](Structure-Limitations-Section#replace-blocks)
+- [`SourceMask`](Structure-Masks#source-mask)
+- [`TargetMask`](Structure-Masks#target-mask)
+- [`BottomSpaceFill`](Bottom-Space-Fill)
+- [`LootTables`](Loot-Tables)
 
 That means that the properties above will also be applied to any subschematics. For example, any blocks set to be replaced in the `ReplaceBlocks` property will also be replaced in the subschematic.  
 
 ## Recursive Structures
 Recursive Structures are structures that have subschematics that spawn other subschematics. Examples of recursive structures are Dungeons and Villages.  
   
-When creating a recursive structure it is important for you to have a `base case` subschematic. A `base case` subschematic is a subschematic that does not spawn any subschematics. Without a base case your structure will never stop spawning, and will cause the server to crash. To prevent something like that from happening on accident, CustomStructures has a fail safe mechanism called the [`IterationLimit`](). The `IterationLimit` defines how deep the recursion subschematic spawning is allowed go. By default the `IterationLimit` is set to the small value of 2 to prevent accidental recursion from occuring. You will need to manually increase that limit in order to take advantage of recursive structures.  
+When creating a recursive structure it is important for you to have a `base case` subschematic. A `base case` subschematic is a subschematic that does not spawn any subschematics. Without a base case your structure will never stop spawning, and will cause the server to crash. To prevent something like that from happening on accident, CustomStructures has a fail safe mechanism called the [`IterationLimit`](Structure-Limitations-Section#iteration-limit). The `IterationLimit` defines how deep the recursion subschematic spawning is allowed go. By default the `IterationLimit` is set to the small value of 2 to prevent accidental recursion from occuring. You will need to manually increase that limit in order to take advantage of recursive structures.  
   
 **Note:** It is recommended to not exceed 25-30 consecutive recursive spawns. Ensure that your base case schematic is not extremely rare.  
