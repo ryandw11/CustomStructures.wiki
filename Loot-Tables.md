@@ -127,7 +127,7 @@ This is the amount of items to spawn per roll. This property also accepts a rang
 Weight: 10
 ```
 The `Weight` property determines how often the item will be chosen out of all the items in the LootTable.  
-[See the page dedicated to Weighted Probability for more information.]()  
+[See the page dedicated to Weighted Probability for more information.](Weighted-Probability)  
   
 ---
 > **Quick Reference:**  
@@ -201,7 +201,7 @@ ContainerType:
 ```
 `ContainerType` is the type of container that the LootTables below it can spawn in. Valid container types are: `CHEST`, `FURANCE`, `HOPPER`, `BREWING_STAND`, `TRAPPED_CHEST`, `BARREL`, and `SHULKER`.  
   
-Each container type has its own probability system. The probability system used by LootTables is the familiar Weighted Probability system. [See the Weighted Probability page for more details.]()
+Each container type has its own probability system. The probability system used by LootTables is the familiar Weighted Probability system. [See the Weighted Probability page for more details.](Weighted-Probability)
   
 Loot Table Names can be 3 possible values:
 1) A Configuration Loot Table
