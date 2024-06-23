@@ -3,6 +3,7 @@ The structure location section is property section the defines the locations of 
 StructureLocation:
   Worlds:
     - world
+  WorldBlacklist: []
   SpawnY: top
   SpawnYHeightMap: 'WORLD_SURFACE'
   CalculateSpawnFirst: true
@@ -14,7 +15,10 @@ StructureLocation:
 ```
 
 ## Limiting Worlds
-Using the `Worlds` property you can limit the worlds that a structure can spawn in. The `Worlds` property is a string list. It is not a required property and has a default value of allowed all worlds.
+You can limit what worlds a structure can spawn in using a whitelist or blacklist.  
+**Note:** The global world blacklist and whitelist will take precedence over these settings.
+### Whitelist
+Using the `Worlds` property you can limit the worlds that a structure can spawn in. The `Worlds` property is a string list. It is not a required property and has a default value of allowing all worlds.
 ```yml
 Worlds:
   - world
@@ -31,7 +35,26 @@ Worlds: []
 > Value: A list containing world names.  
 > Default Value: All worlds.  
   
+### Blacklist
+Using the `WorldBlacklist` property, you can prevent structures from spawning in specific worlds. It is not a required property and has a default value of allowing all worlds.
 
+```yml
+WorldBlacklist:
+  - demo_world
+```
+Each entry above denotes the name of the world where the structure should not spawn. So in the example above, the structure would be able to spawn in any world other than the `world` and `demo_world` worlds.  
+If you want to allow all worlds you can simply omit the property or set it to an empty list as shown below:
+```yml
+WorldBlacklist: []
+```
+An `AND` operation is used when combined with the `Worlds` property. If one disallows the spawning in a world, then it cannot spawn there. So for example is both list `demo_world`, then `demo_world` won't be able to spawn.  
+  
+---  
+> **Quick Reference:**  
+> Required: False  
+> Value: A list containing world names.  
+> Default Value: No worlds.  
+  
 ## Spawn Y
 The `SpawnY` property allows you to configure where the structure should spawn on the y axis. This property takes in what is know as a `SpawnY String` by the plugin. A `SpawnY String` is a versatile configuration string that defines where the structure spawns on the y axis (including values relative to the terrain height).
 
