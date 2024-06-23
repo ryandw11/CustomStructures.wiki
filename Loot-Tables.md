@@ -232,7 +232,7 @@ MyCustomPluginLootTable: 5
 [See the Developer API page for how to create custom loot tables.]()
 
 # Set a Container's Loot Table Explicitly
-It is possible to set a single container's loot table explicitly. This will make it so that specific container will always spawn with the same loot table. You can configure this by using the [`/cstruct setLootTable`](Commands#set-loottable-command) when looking at the specific container. This needs to be done before creating the schematic of the structure. Running that command while looking at a container will put a piece of paper in the first item slot of the container, which tells the plugin what loot table the container should have.
+It is possible to set a single container's loot table explicitly. This will make it so that specific container will always spawn with the same loot table. You can configure this by using the [`/cstruct setLootTable`](Commands#set-loottable-command) when looking at the specific container. This needs to be done before creating the schematic of the structure. Running that command while looking at a container will put a piece of paper in the first item slot of the container, which tells the plugin what loot table the container should have. You can increase the number of items in the stack to add more rolls for the loot table.
 
 # Testing a Loot Table
 It is possible to test a LootTable by running the [`/cstruct testLootTable`]() command. Running that command while looking at a container will replace any existing contents with ones from the specified loot table. You can test all 3 types of loot tables using this command.
