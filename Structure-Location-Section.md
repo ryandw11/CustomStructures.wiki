@@ -3,15 +3,24 @@ The structure location section is property section the defines the locations of 
 StructureLocation:
   Worlds:
     - world
-  WorldBlacklist: []
   SpawnY: top
   SpawnYHeightMap: 'WORLD_SURFACE'
   CalculateSpawnFirst: true
   Biome: []
   DistanceFromOthers: 200
   SpawnDistance:
+    inner: false
     x: 10
     z: 10
+  SpawnRegion:
+    CornerOne:
+      x: -1000
+      y: -20
+      z: -1000
+    CornerTwo:
+      x: 1000
+      y: 100
+      z: 1000
 ```
 
 ## Limiting Worlds
@@ -185,17 +194,42 @@ DistanceFromSame: 200
 > Default Value: 200  
 
 ## Spawn Distance
-Defines a grid around the origin of the world (0, 0) on the xz-plane where structures cannot spawn. This is used to prevent certain structures from spawning too close to the spawn point of a world.  
+Defines a grid around the origin of the world (0, 0) on the xz-plane where structures cannot spawn. This is used to prevent certain structures from spawning too close or far from the spawn point of a world.  
 ```yml
 SpawnDistance:
+  inner: false
   x: 500
   z: 500
 ```
   
-In the example above, a 500x500 block grid is marked as off-limits for the structure to spawn in. So any instance of this structure must have an `x > 500` and a `z > 500`.
+In the example above, a 500x500 block grid is marked as off-limits for the structure to spawn in. So any instance of this structure must have an `|x| > 500` and a `|z| > 500`. (Note: `|x|` means the absolute value of x, which just makes any number positive).  
+When `inner` is set to `true`, only structures within the region defined will be allowed to spawn. So in the example above, an instance of this structure must have an `|x| < 500` and `|z| < 500`.  
   
 ---  
 > **Quick Reference:**  
 > Required: False  
 > Value: x and z values (in blocks from the origin)  
-> Default Value: 0  
+> Default Value: 0 (inner false)  
+
+## Spawn Region
+Define a region where the structure can only spawn.
+```yml
+SpawnRegion:
+  CornerOne:
+    x: -1000
+    y: -20
+    z: -1000
+  CornerTwo:
+    x: 1000
+    y: 100
+    z: 1000
+```
+  
+When present, the structure can only spawn within the defined region. CornerOne and CornerTwo are the two corners of the cuboid that defines the region. CustomStructures will standardize the provided corners to ensure they are the minimum and maximum corners.
+  
+---  
+> **Quick Reference:**  
+> Required: False  
+> Value: Two (x,y,z) corners that define the cuboid region.    
+> Default Value: No spawn region
+    
